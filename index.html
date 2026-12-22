@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Mithra | Smart Healthcare</title>
+<style>
+:root {
+  --bg:#f3f7fb;
+  --navy:#10243b;
+  --blue:#176b87;
+  --teal:#16a89a;
+  --white:#ffffff;
+  --muted:#718096;
+  --border:#e5edf3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--navy);
+}
+header{
+ background:var(--navy);
+ color:white;
+ padding:17px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:43px;height:43px;border-radius:13px;
+ background:linear-gradient(135deg,#16b9a5,#1876a0);
+ display:grid;place-items:center;font-size:24px;
+}
+.brand h1{font-size:21px}
+.brand small{color:#b7d1df;font-size:11px}
+.header-right{font-size:12px;color:#c7dce8}
+.layout{display:flex;min-height:calc(100vh - 77px)}
+aside{
+ width:225px;background:white;padding:25px 14px;
+ border-right:1px solid var(--border);
+}
+.nav-label{font-size:11px;color:#9aa9b8;margin:5px 12px 15px}
+.nav-btn{
+ display:block;width:100%;text-align:left;
+ border:0;background:transparent;padding:13px;
+ border-radius:10px;margin-bottom:5px;
+ color:#63758a;font-size:14px;cursor:pointer;
+}
+.nav-btn.active,.nav-btn:hover{
+ background:#eaf8f6;color:#087f78;font-weight:bold;
+}
+main{flex:1;padding:30px 4%;min-width:0}
+.welcome{margin-bottom:24px}
+.welcome h2{font-size:26px;margin-bottom:8px}
+.welcome p{color:var(--muted);font-size:14px}
+.grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px;margin-bottom:22px;
+}
+.card{
+ background:white;border:1px solid var(--border);
+ border-radius:16px;padding:20px;
+ box-shadow:0 5px 20px #18324a08;
+}
+.stat-icon{font-size:24px;margin-bottom:13px}
+.card h3{font-size:14px;margin-bottom:8px}
+.card p{font-size:12px;color:var(--muted);line-height:1.5}
+.stat-value{font-size:24px;font-weight:bold;margin:7px 0}
+.section-title{font-size:18px;margin-bottom:14px}
+.two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:17px}
+.voice-panel{
+ background:linear-gradient(135deg,#102b48,#126b7a);
+ color:white;border-radius:17px;padding:24px;
+}
+.voice-panel p{color:#c5e0e9;font-size:13px;line-height:1.6}
+.mic{
+ display:grid;place-items:center;width:75px;height:75px;
+ margin:20px auto;border-radius:50%;background:#ffffff20;
+ border:2px solid #65d6c9;font-size:31px;cursor:pointer;
+}
+.mic.listening{background:#dc5757;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #ffffff15}}
+.btn{
+ border:0;background:var(--teal);color:white;
+ padding:11px 17px;border-radius:9px;
+ font-weight:bold;cursor:pointer;font-size:13px;
+}
+.btn:hover{opacity:.88}
+.btn.secondary{background:#e8f4f5;color:#147c7d}
+.center{text-align:center}
+.form-row{margin:13px 0}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:7px}
+input,select{
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:9px;background:#fbfdff;color:var(--navy);
+ font-size:13px;
+}
+.upload{
+ border:2px dashed #b9d4dc;border-radius:13px;
+ padding:28px;text-align:center;background:#f8fcfd;
+ cursor:pointer;
+}
+.upload input{display:none}
+#preview{max-width:100%;max-height:230px;margin-top:15px;border-radius:10px}
+.result{
+ background:#eaf8f6;color:#176b70;padding:13px;
+ border-radius:10px;font-size:13px;margin-top:13px;
+}
+.page{display:none}
+.page.active{display:block}
+.footer{text-align:center;color:#9aa9b8;font-size:11px;margin-top:30px}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .two-col{grid-template-columns:1fr}
+ aside{width:180px}
+}
+@media(max-width:600px){
+ header{padding:14px}
+ .header-right{display:none}
+ .layout{display:block}
+ aside{width:100%;display:flex;overflow-x:auto;padding:8px}
+ .nav-label{display:none}
+ .nav-btn{white-space:nowrap;width:auto;margin:0 3px;padding:10px}
+ main{padding:22px 15px}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .card{padding:15px}
+ .welcome h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div class="logo">✚</div>
+  <div>
+   <h1>Medical Mithra</h1>
+   <small>AI Powered Smart Healthcare Assistant</small>
+  </div>
+ </div>
+ <div class="header-right">● Healthcare for Everyone | Telugu • English</div>
+</header>
+
+<div class="layout">
+<aside>
+ <div class="nav-label">MAIN MENU</div>
+ <button class="nav-btn active" onclick="showPage('home',this)">⌂ &nbsp; Dashboard</button>
+ <button class="nav-btn" onclick="showPage('voice',this)">🎙 &nbsp; Voice Assistant</button>
+ <button class="nav-btn" onclick="showPage('patient',this)">👤 &nbsp; Patient Registration</button>
+ <button class="nav-btn" onclick="showPage('scan',this)">▣ &nbsp; Prescription Scanner</button>
+ <button class="nav-btn" onclick="showPage('health',this)">♡ &nbsp; Health Checkup</button>
+ <button class="nav-btn" onclick="showPage('doctor',this)">⚕ &nbsp; Doctor Connect</button>
+</aside>
+
+<main>
+<section id="home" class="page active">
+ <div class="welcome">
+  <h2>Welcome to Medical Mithra 👋</h2>
+  <p>Your smart healthcare companion. Healthcare guidance made simple for everyone.</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="stat-icon">🎙️</div>
+   <h3>AI Voice Assistant</h3>
+   <p>Voice-based patient interaction</p>
+  </div>
+  <div class="card">
+   <div class="stat-icon">📋</div>
+   <h3>Patient Registration</h3>
+   <p>Simple patient information collection</p>
+  </div>
+  <div class="card">
+   <div class="stat-icon">💊</div>
+   <h3>Medicine Scanner</h3>
+   <p>Prescription and tablet identification</p>
+  </div>
+  <div class="card">
+   <div class="stat-icon">❤️</div>
+   <h3>Health Checkup</h3>
+   <p>Sensor-based health measurements</p>
+  </div>
+  <div class="card">
+   <div class="stat-icon">👨‍⚕️</div>
+   <h3>Doctor Connectivity</h3>
+   <p>Connect patients with doctors</p>
+  </div>
+  <div class="card">
+   <div class="stat-icon">🤖</div>
+   <h3>Smart Dispenser</h3>
+   <p>Controlled medicine dispensing</p>
+  </div>
+ </div>
+
+ <div class="two-col">
+  <div class="voice-panel center">
+   <h2>Talk to Medical Mithra</h2>
+   <p>Your healthcare assistant is ready to welcome you.<br>
+   Press the microphone to try voice interaction.</p>
+   <button class="mic" onclick="startVoice()">🎙</button>
+   <p id="voiceStatus">Tap microphone to start</p>
+   <button class="btn" onclick="showPage('voice',null)">Open Voice Assistant</button>
+  </div>
+  <div class="card">
+   <h3>Our Mission 🌍</h3>
+   <br>
+   <p>To make basic healthcare assistance accessible to rural communities through voice interaction, smart sensors, medicine identification and doctor connectivity.</p>
+   <br>
+   <div class="result">Designed for easy interaction, including people who cannot read or write.</div>
+  </div>
+ </div>
+</section>
+
+<section id="voice" class="page">
+ <div class="welcome">
+  <h2>AI Voice Assistant 🎙️</h2>
+  <p>Interact using your voice instead of typing.</p>
+ </div>
+ <div class="voice-panel center">
+  <h2>Hello! Welcome to Medical Mithra</h2>
+  <p>నమస్కారం! Medical Mithra కి స్వాగతం.</p>
+  <button class="mic" onclick="startVoice()">🎙</button>
+  <p id="voiceStatus">Press microphone and speak.</p>
+  <br>
+  <button class="btn" onclick="speakWelcome()">🔊 Hear Welcome Message</button>
+  <div id="voiceOutput" class="result">Your spoken message will appear here.</div>
+ </div>
+ <br>
+ <div class="card">
+  <h3>Voice interaction</h3>
+  <p>Prototype voice demonstration. Full AI conversation and patient registration will be integrated in the next development stage.</p>
+ </div>
+</section>
+
+<section id="patient" class="page">
+ <div class="welcome">
+  <h2>Patient Registration 👤</h2>
+  <p>Register patient details for the prototype.</p>
+ </div>
+ <div class="card">
+  <div class="form-row">
+   <label>Patient Name</label>
+   <input id="pname" placeholder="Enter patient name">
+  </div>
+  <div class="form-row">
+   <label>Age</label>
+   <input id="age" type="number" placeholder="Enter age">
+  </div>
+  <div class="form-row">
+   <label>Phone Number</label>
+   <input id="phone" type="tel" placeholder="Enter phone number">
+  </div>
+  <div class="form-row">
+   <label>Preferred Language</label>
+   <select id="language">
+    <option>Telugu</option>
+    <option>English</option>
+   </select>
+  </div>
+  <button class="btn" onclick="registerPatient()">Register Patient</button>
+  <div id="patientResult"></div>
+ </div>
+</section>
+
+<section id="scan" class="page">
+ <div class="welcome">
+  <h2>Prescription & Tablet Scanner 📷</h2>
+  <p>Upload a prescription or medicine strip image.</p>
+ </div>
+ <div class="card">
+  <label>Choose an image</label>
+  <label class="upload">
+   <span style="font-size:32px">📄</span>
+   <p>Tap here to upload prescription or tablet strip</p>
+   <small style="color:#718096">JPG, PNG supported</small>
+   <input type="file" accept="image/*" onchange="previewImage(event)">
+   <img id="preview" alt="Image preview" style="display:none">
+  </label>
+  <div id="scanResult" class="result">
+   Image preview is available. Prescription OCR and medicine identification will be integrated next.
+  </div>
+ </div>
+</section>
+
+<section id="health" class="page">
+ <div class="welcome">
+  <h2>Smart Health Checkup ❤️</h2>
+  <p>Sensor-based health monitoring interface.</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="stat-icon">🌡️</div><h3>Body Temperature</h3><p>Sensor integration pending</p></div>
+  <div class="card"><div class="stat-icon">❤️</div><h3>Heart Rate</h3><p>Sensor integration pending</p></div>
+  <div class="card"><div class="stat-icon">🩺</div><h3>Blood Pressure</h3><p>Compatible medical device integration pending</p></div>
+ </div>
+ <div class="result">Place your hand on the prototype's sensor area when instructed. Actual measurements will appear after hardware integration and validation. This interface does not measure health values yet.</div>
+</section>
+
+<section id="doctor" class="page">
+ <div class="welcome">
+  <h2>Doctor Connectivity 👨‍⚕️</h2>
+  <p>Doctor-patient communication module.</p>
+ </div>
+ <div class="card">
+  <div class="stat-icon">👨‍⚕️</div>
+  <h3>Connect with a Doctor</h3>
+  <p>Our planned system will allow patients to share their health information and prescriptions with registered doctors.</p>
+  <br>
+  <div class="result">Doctor connectivity and secure patient record sharing will be integrated in a future version.</div>
+ </div>
+</section>
+
+<div class="footer">
+ Medical Mithra © 2026 | Smart Healthcare for Rural Communities
+ <br><br>Prototype interface – not a medical diagnosis system.
+</div>
+</main>
+</div>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ else {
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+   if(b.getAttribute('onclick').includes("'"+id+"'")) b.classList.add('active');
+  });
+ }
+}
+function speak(text,lang){
+ if(!('speechSynthesis' in window)){
+  alert('Speech is not supported in this browser.');
+  return;
+ }
+ speechSynthesis.cancel();
+ let msg=new SpeechSynthesisUtterance(text);
+ msg.lang=lang||'en-IN';
+ speechSynthesis.speak(msg);
+}
+function speakWelcome(){
+ speak('నమస్కారం! మెడికల్ మిత్రకు స్వాగతం. మీ ఆరోగ్య సహాయకుడిని ఎలా ఉపయోగించాలో నేను మీకు సహాయం చేస్తాను.','te-IN');
+}
+function startVoice(){
+ const status=document.getElementById('voiceStatus');
+ const output=document.getElementById('voiceOutput');
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  status.textContent='Speech recognition is not supported here. Try Chrome.';
+  speakWelcome();
+  return;
+ }
+ const recognition=new SpeechRecognition();
+ recognition.lang='te-IN';
+ recognition.interimResults=false;
+ recognition.onstart=()=>{
+  status.textContent='Listening... Please speak.';
+  document.querySelectorAll('.mic').forEach(m=>m.classList.add('listening'));
+ };
+ recognition.onend=()=>{
+  document.querySelectorAll('.mic').forEach(m=>m.classList.remove('listening'));
+ };
+ recognition.onresult=(event)=>{
+  const message=event.results[0][0].transcript;
+  status.textContent='You said: '+message;
+  if(output) output.textContent=message;
+  speak('మీరు చెప్పింది: '+message,'te-IN');
+ };
+ recognition.onerror=()=>{
+  status.textContent='Microphone unavailable or permission denied.';
+ };
+ recognition.start();
+}
+function registerPatient(){
+ const name=document.getElementById('pname').value.trim();
+ const age=document.getElementById('age').value;
+ const phone=document.getElementById('phone').value.trim();
+ const language=document.getElementById('language').value;
+ const result=document.getElementById('patientResult');
+ if(!name||!age||!phone){
+  result.innerHTML='<div class="result">Please fill all fields.</div>';
+  return;
+ }
+ result.innerHTML='<div class="result">Patient details entered successfully for this demo.<br>Name: '+escapeHTML(name)+'<br>Age: '+escapeHTML(age)+'<br>Language: '+language+'</div>';
+}
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function previewImage(event){
+ const file=event.target.files[0];
+ if(!file)return;
+ const preview=document.getElementById('preview');
+ preview.src=URL.createObjectURL(file);
+ preview.style.display='block';
+ document.getElementById('scanResult').textContent='Image uploaded for preview. Medicine identification is not active yet.';
+}
+</script>
+</body>
+</html>
