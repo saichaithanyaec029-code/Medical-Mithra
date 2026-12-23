@@ -6,50 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Medical Mithra | Smart Rural Healthcare</title>
 <style>
-:root {
-  --navy:#10233f;
-  --navy2:#19385b;
-  --teal:#0eaa91;
-  --mint:#e8f8f4;
-  --bg:#f4f7fa;
-  --white:#fff;
-  --text:#1c2d42;
-  --muted:#8290a2;
-  --line:#e7edf2;
-  --shadow:0 12px 35px rgba(22,48,76,.07);
-}
+:root{--navy:#10233f;--navy2:#19385b;--teal:#0eaa91;--mint:#e8f8f4;--bg:#f4f7fa;--text:#1c2d42;--muted:#8290a2;--line:#e7edf2;--shadow:0 12px 35px rgba(22,48,76,.07)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--text)}
 button,input,select{font:inherit}
 .app{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;background:linear-gradient(160deg,var(--navy),#0b192e);
-  color:white;padding:27px 18px;position:fixed;inset:0 auto 0 0;
-  z-index:5;display:flex;flex-direction:column
-}
+.sidebar{width:245px;background:linear-gradient(160deg,var(--navy),#0b192e);color:white;padding:27px 18px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:12px;padding:0 9px 32px}
-.logo{
-  width:43px;height:43px;border-radius:15px;
-  background:linear-gradient(135deg,#19c7a6,#087d91);
-  display:grid;place-items:center;font-size:23px;
-  box-shadow:0 7px 20px #08a98b55
-}
-.brand h2{font-size:18px;margin:0}
-.brand small{display:block;color:#9db4c9;font-size:10px;margin-top:4px;letter-spacing:1.5px}
+.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#19c7a6,#087d91);display:grid;place-items:center;font-size:23px;box-shadow:0 7px 20px #08a98b55}
+.brand h2{font-size:18px;margin:0}.brand small{display:block;color:#9db4c9;font-size:10px;margin-top:4px;letter-spacing:1.5px}
 .nav-title{font-size:10px;color:#8197b0;letter-spacing:1.7px;padding:0 12px;margin:10px 0}
-.nav button{
-  width:100%;border:0;background:transparent;color:#b9c9d8;
-  padding:13px 14px;text-align:left;border-radius:12px;
-  margin:3px 0;cursor:pointer;display:flex;gap:13px;align-items:center;
-  transition:.25s
-}
-.nav button:hover,.nav button.active{background:#ffffff15;color:white}
-.nav button.active{box-shadow:inset 3px 0 #20c6a6}
+.nav button{width:100%;border:0;background:transparent;color:#b9c9d8;padding:13px 14px;text-align:left;border-radius:12px;margin:3px 0;cursor:pointer;display:flex;gap:13px;align-items:center;transition:.25s}
+.nav button:hover,.nav button.active{background:#ffffff15;color:white}.nav button.active{box-shadow:inset 3px 0 #20c6a6}
 .nav .ico{width:20px;text-align:center;font-size:17px}
 .side-bottom{margin-top:auto;background:#ffffff10;border:1px solid #ffffff12;border-radius:15px;padding:15px}
-.side-bottom small{color:#a8bdcf}
-.side-bottom strong{display:block;margin:7px 0;font-size:13px}
-.online{color:#5ce0bb;font-size:11px}
+.side-bottom small{color:#a8bdcf}.side-bottom strong{display:block;margin:7px 0;font-size:13px}.online{color:#5ce0bb;font-size:11px}
 .main{margin-left:245px;width:calc(100% - 245px);padding:28px 34px 45px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:15px}
 .eyebrow{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1.8px}
@@ -58,71 +29,38 @@ h1{font-size:27px;margin:6px 0 0;letter-spacing:-.7px}
 .status{background:white;border:1px solid var(--line);border-radius:30px;padding:10px 14px;font-size:12px;color:#62748a}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#19bd91;margin-right:7px}
 .avatar{width:40px;height:40px;border-radius:14px;background:#d9f4ed;color:#087f70;display:grid;place-items:center;font-weight:800}
-.page{display:none;animation:appear .35s ease}
-.page.active{display:block}
+.page{display:none;animation:appear .35s ease}.page.active{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.hero{
-  background:linear-gradient(115deg,#102b4b,#176a70);
-  border-radius:22px;padding:29px 32px;color:white;
-  position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:23px
-}
-.hero:after{
-  content:"";position:absolute;width:280px;height:280px;
-  border:1px solid #ffffff20;border-radius:50%;right:8%;top:-170px;
-  box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06
-}
+.hero{background:linear-gradient(115deg,#102b4b,#176a70);border-radius:22px;padding:29px 32px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:23px}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:-170px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
 .hero-content{position:relative;z-index:1;max-width:580px}
 .hero .tag{font-size:10px;letter-spacing:2px;color:#85e6d0;font-weight:800}
-.hero h2{font-size:26px;margin:12px 0 8px}
-.hero p{font-size:13px;color:#d0e2e9;line-height:1.7;margin:0 0 19px}
+.hero h2{font-size:26px;margin:12px 0 8px}.hero p{font-size:13px;color:#d0e2e9;line-height:1.7;margin:0 0 19px}
 .btn{border:0;border-radius:11px;padding:11px 17px;background:var(--teal);color:white;font-weight:700;font-size:12px;cursor:pointer;transition:.2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.btn.light{background:white;color:#126b67}
-.btn.outline{background:white;border:1px solid var(--line);color:var(--text)}
-.btn.dark{background:var(--navy);color:white}
+.btn.light{background:white;color:#126b67}.btn.outline{background:white;border:1px solid var(--line);color:var(--text)}.btn.dark{background:var(--navy)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:23px}
 .stat,.panel,.feature{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
-.stat{padding:18px}
-.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;align-items:center}
 .stat-icon{width:37px;height:37px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:17px}
-.stat small{color:var(--muted);font-size:11px}
-.stat h3{font-size:25px;margin:14px 0 4px}
-.stat .sub{font-size:10px;color:#8b9aaa}
+.stat small{color:var(--muted);font-size:11px}.stat h3{font-size:25px;margin:14px 0 4px}.stat .sub{font-size:10px;color:#8b9aaa}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}
-.section-head h2{font-size:16px;margin:0}
-.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.section-head h2{font-size:16px;margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.feature{padding:20px;cursor:pointer;transition:.25s}
-.feature:hover{transform:translateY(-4px);border-color:#a9e4d8;box-shadow:0 15px 35px #0d947d12}
+.feature{padding:20px;cursor:pointer;transition:.25s}.feature:hover{transform:translateY(-4px);border-color:#a9e4d8;box-shadow:0 15px 35px #0d947d12}
 .feature .ficon{width:43px;height:43px;border-radius:14px;background:#e8f8f4;display:grid;place-items:center;font-size:20px;margin-bottom:15px}
-.feature h3{font-size:14px;margin:0 0 7px}
-.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
-.panel{padding:22px;margin-bottom:17px}
-.panel h3{font-size:15px;margin:0 0 7px}
+.feature h3{font-size:14px;margin:0 0 7px}.feature p{font-size:11px;color:var(--muted);line-height:1.6;margin:0}
+.panel{padding:22px;margin-bottom:17px}.panel h3{font-size:15px;margin:0 0 7px}
 .muted{color:var(--muted);font-size:12px;line-height:1.6}
 .grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-.voice-card{
-  background:linear-gradient(145deg,#102b4b,#155f68);
-  border-radius:20px;padding:28px;color:white;text-align:center;overflow:hidden
-}
-.orb{
-  width:112px;height:112px;margin:12px auto 20px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#8cf2db,#13bda4 48%,#087b86 75%);
-  box-shadow:0 0 0 12px #ffffff0a,0 0 45px #17d4b288;
-  display:grid;place-items:center;font-size:36px;animation:pulse 2.8s infinite
-}
-@keyframes pulse{
-  0%,100%{box-shadow:0 0 0 10px #ffffff0b,0 0 35px #17d4b255}
-  50%{box-shadow:0 0 0 18px #ffffff08,0 0 55px #17d4b288}
-}
-.voice-card h2{font-size:20px;margin:0 0 8px}
-.voice-card p{color:#c4dfe3;font-size:12px;line-height:1.7}
-.voice-card .btn{margin:5px}
-.voice-status{font-size:11px;color:#8cebd5;margin-top:15px;min-height:18px}
-.field{margin:13px 0}
-.field label{display:block;font-size:11px;color:#6c7e90;margin-bottom:7px;font-weight:700}
-.field input,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcfd;outline:none;color:var(--text)}
-.field input:focus,.field select:focus{border-color:var(--teal)}
+.voice-card{background:linear-gradient(145deg,#102b4b,#155f68);border-radius:20px;padding:28px;color:white;text-align:center;overflow:hidden}
+.orb{width:112px;height:112px;margin:12px auto 20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8cf2db,#13bda4 48%,#087b86 75%);box-shadow:0 0 0 12px #ffffff0a,0 0 45px #17d4b288;display:grid;place-items:center;font-size:36px;animation:pulse 2.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 10px #ffffff0b,0 0 35px #17d4b255}50%{box-shadow:0 0 0 18px #ffffff08,0 0 55px #17d4b288}}
+.voice-card h2{font-size:20px;margin:0 0 8px}.voice-card p{color:#c4dfe3;font-size:12px;line-height:1.7}
+.voice-card .btn{margin:5px}.voice-status{font-size:11px;color:#8cebd5;margin-top:15px;min-height:18px}
+.field{margin:13px 0}.field label{display:block;font-size:11px;color:#6c7e90;margin-bottom:7px;font-weight:700}
+.field input,.field select,.chat-input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfcfd;outline:none;color:var(--text)}
+.field input:focus,.field select:focus,.chat-input:focus{border-color:var(--teal)}
 .record{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:9px;font-size:12px}
 .pill{font-size:10px;background:#e7f8f3;color:#098b72;padding:5px 9px;border-radius:20px}
 .upload{border:2px dashed #cbd9e2;border-radius:15px;text-align:center;padding:30px 15px;background:#fbfdfd}
@@ -134,30 +72,23 @@ h1{font-size:27px;margin:6px 0 0;letter-spacing:-.7px}
 .machine{width:55px;height:65px;border-radius:10px;background:linear-gradient(140deg,#193c5c,#0d7f7c);display:grid;place-items:center;color:white;font-size:25px}
 footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 .mobile-menu{display:none}
+.chat-box{height:330px;overflow-y:auto;background:#f8fbfc;border:1px solid var(--line);border-radius:14px;padding:13px}
+.chat-message{max-width:88%;padding:12px 14px;border-radius:14px;margin:9px 0;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-message.ai{background:white;border:1px solid var(--line);border-top-left-radius:4px;margin-right:auto}
+.chat-message.user{background:#dff7f0;color:#145d52;border-top-right-radius:4px;margin-left:auto}
+.chat-label{font-size:10px;color:var(--muted);margin:4px 5px}
+.chat-controls{display:flex;gap:8px;margin-top:12px}
+.chat-controls input{flex:1;min-width:0}
+.chat-controls button{white-space:nowrap}
 @media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){
-  .sidebar{width:245px;transform:translateX(-100%);transition:.3s}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0;width:100%;padding:20px 16px}
-  .mobile-menu{display:inline-block;border:0;background:white;border-radius:10px;padding:10px;margin-right:9px}
-  .topbar{align-items:flex-start}.top-right .status{display:none}
-  .grid2{grid-template-columns:1fr}
-  .hero{padding:23px}.hero h2{font-size:22px}
-  .stats{gap:9px}.stat{padding:13px}.stat h3{font-size:21px}
-  .features{grid-template-columns:1fr 1fr;gap:10px}
-  .feature{padding:14px}.feature p{font-size:10px}
-}
+@media(max-width:700px){.sidebar{width:245px;transform:translateX(-100%);transition:.3s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%;padding:20px 16px}.mobile-menu{display:inline-block;border:0;background:white;border-radius:10px;padding:10px;margin-right:9px}.topbar{align-items:flex-start}.top-right .status{display:none}.grid2{grid-template-columns:1fr}.hero{padding:23px}.hero h2{font-size:22px}.stats{gap:9px}.stat{padding:13px}.stat h3{font-size:21px}.features{grid-template-columns:1fr 1fr;gap:10px}.feature{padding:14px}.feature p{font-size:10px}.chat-controls{flex-wrap:wrap}.chat-controls input{flex-basis:100%}}
 @media(max-width:390px){.features{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="logo">✚</div>
-    <div><h2>Medical Mithra</h2><small>SMART CARE • BETTER LIFE</small></div>
-  </div>
+  <div class="brand"><div class="logo">✚</div><div><h2>Medical Mithra</h2><small>SMART CARE • BETTER LIFE</small></div></div>
   <div class="nav-title">WORKSPACE</div>
   <nav class="nav">
     <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
@@ -168,45 +99,27 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
     <button data-page="doctor"><span class="ico">⚕</span>Doctor Dashboard</button>
     <button data-page="dispenser"><span class="ico">▣</span>Smart Dispenser</button>
   </nav>
-  <div class="side-bottom">
-    <small>PROJECT STATUS</small>
-    <strong>Medical Mithra Prototype</strong>
-    <span class="online">● Interface running</span>
-  </div>
+  <div class="side-bottom"><small>PROJECT STATUS</small><strong>Medical Mithra Prototype</strong><span class="online">● AI backend configured</span></div>
 </aside>
 
 <main class="main">
 <header class="topbar">
-  <div>
-    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-    <span class="eyebrow">RURAL HEALTHCARE PLATFORM</span>
-    <h1 id="pageTitle">Dashboard</h1>
-  </div>
-  <div class="top-right">
-    <div class="status"><span class="dot"></span>System interface online</div>
-    <div class="avatar">MM</div>
-  </div>
+  <div><button class="mobile-menu" onclick="toggleMenu()">☰</button><span class="eyebrow">RURAL HEALTHCARE PLATFORM</span><h1 id="pageTitle">Dashboard</h1></div>
+  <div class="top-right"><div class="status"><span class="dot"></span>System interface online</div><div class="avatar">MM</div></div>
 </header>
 
 <section class="page active" id="dashboard">
-  <div class="hero">
-    <div class="hero-content">
-      <div class="tag">WELCOME TO MEDICAL MITHRA</div>
-      <h2>Healthcare made simpler for everyone.</h2>
-      <p>A voice-guided healthcare assistant designed to connect rural patients with doctors and accessible medical support.</p>
-      <button class="btn light" onclick="showPage('voice')">Start Voice Assistant →</button>
-    </div>
-  </div>
+  <div class="hero"><div class="hero-content"><div class="tag">WELCOME TO MEDICAL MITHRA</div><h2>Healthcare made simpler for everyone.</h2><p>A voice-guided healthcare assistant designed to connect rural patients with doctors and accessible medical support.</p><button class="btn light" onclick="showPage('voice')">Start Voice Assistant →</button></div></div>
   <div class="stats">
     <div class="stat"><div class="stat-top"><small>Registered this session</small><div class="stat-icon">♙</div></div><h3 id="patientCount">0</h3><span class="sub">Demo session records</span></div>
-    <div class="stat"><div class="stat-top"><small>Voice assistant</small><div class="stat-icon">◉</div></div><h3>Ready</h3><span class="sub">Browser speech support required</span></div>
+    <div class="stat"><div class="stat-top"><small>AI assistant</small><div class="stat-icon">◉</div></div><h3 id="aiStatus">Ready</h3><span class="sub">Gemini AI backend</span></div>
     <div class="stat"><div class="stat-top"><small>Prescription scanner</small><div class="stat-icon">▧</div></div><h3>Preview</h3><span class="sub">Image upload prototype</span></div>
     <div class="stat"><div class="stat-top"><small>Machine connection</small><div class="stat-icon">▣</div></div><h3>Pending</h3><span class="sub">ESP32 integration required</span></div>
   </div>
   <div class="section-head"><div><h2>Explore Medical Mithra</h2><p>Access the main modules of your healthcare platform.</p></div></div>
   <div class="features">
-    <div class="feature" onclick="showPage('voice')"><div class="ficon">🎙️</div><h3>AI Voice Assistant</h3><p>Guided Telugu and English voice interaction.</p></div>
-    <div class="feature" onclick="showPage('patients')"><div class="ficon">👤</div><h3>Patient Registration</h3><p>Register patient details through a guided workflow.</p></div>
+    <div class="feature" onclick="showPage('voice')"><div class="ficon">🎙️</div><h3>AI Voice Assistant</h3><p>Natural Telugu and English AI conversation.</p></div>
+    <div class="feature" onclick="showPage('patients')"><div class="ficon">👤</div><h3>Patient Registration</h3><p>Register patient details through conversation.</p></div>
     <div class="feature" onclick="showPage('scanner')"><div class="ficon">📄</div><h3>Prescription Scanner</h3><p>Upload prescription and tablet-strip images.</p></div>
     <div class="feature" onclick="showPage('health')"><div class="ficon">❤️</div><h3>Health Checkup</h3><p>Prepare for connected health-monitoring devices.</p></div>
     <div class="feature" onclick="showPage('doctor')"><div class="ficon">🩺</div><h3>Doctor Connectivity</h3><p>Prototype view of patient and consultation workflow.</p></div>
@@ -217,72 +130,55 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 <section class="page" id="voice">
   <div class="grid2">
     <div class="voice-card">
-      <div class="eyebrow">VOICE-BASED PATIENT SUPPORT</div>
+      <div class="eyebrow">LIVE AI VOICE CONVERSATION</div>
       <div class="orb">✚</div>
       <h2>Hello! I am Medical Mithra.</h2>
-      <p>I can guide a demo registration in Telugu or English. Press Start and allow microphone access when your browser asks.</p>
-      <button class="btn light" onclick="startVoice()">🎙 Start Assistant</button>
+      <p>Talk naturally with me in Telugu or English. I can help collect your registration details and understand why you are visiting.</p>
+      <button class="btn light" onclick="startVoice()">🎙 Start Conversation</button>
       <button class="btn" style="background:#ffffff20" onclick="stopVoice()">Stop</button>
-      <div class="voice-status" id="voiceStatus">Waiting to start</div>
+      <div class="voice-status" id="voiceStatus">Ready to talk</div>
     </div>
     <div class="panel">
       <h3>Voice preferences</h3>
-      <p class="muted">Choose the language for the guided voice demo.</p>
-      <div class="field">
-        <label>LANGUAGE</label>
-        <select id="language">
-          <option value="te-IN">Telugu</option>
-          <option value="en-IN">English</option>
-        </select>
-      </div>
-      <div class="field"><label>VOICE ASSISTANT</label><div class="record">● Guided registration prototype</div></div>
-      <div class="notice">This is a scripted browser voice demo, not a connected AI medical assistant. Speech features depend on browser support and microphone permission.</div>
+      <p class="muted">Select the language you want to speak. You can change it whenever you like.</p>
+      <div class="field"><label>CONVERSATION LANGUAGE</label><select id="language"><option value="te-IN">Telugu</option><option value="en-IN">English</option></select></div>
+      <div class="field"><label>AI CONNECTION</label><div class="record">● Gemini AI through secure Worker endpoint</div></div>
+      <div class="notice">Microphone speech recognition depends on browser support. You can also type a message below. This AI is not a doctor and cannot diagnose or prescribe medicines.</div>
     </div>
   </div>
   <div class="panel" style="margin-top:17px">
-    <h3>Conversation</h3>
-    <div id="conversation" class="empty">Your voice conversation will appear here.</div>
+    <h3>Conversation with Medical Mithra</h3>
+    <p class="muted">Speak or type. The AI response will appear here.</p>
+    <div id="conversation" class="chat-box"><div class="empty">Press Start Conversation to begin.</div></div>
+    <div class="chat-controls">
+      <input class="chat-input" id="messageInput" placeholder="Type your message here..." onkeydown="if(event.key==='Enter')sendTypedMessage()">
+      <button class="btn" onclick="sendTypedMessage()">Send</button>
+      <button class="btn dark" onclick="speakLastReply()">🔊 Repeat</button>
+    </div>
   </div>
 </section>
 
 <section class="page" id="patients">
   <div class="grid2">
-    <div class="panel">
-      <h3>Patient registration</h3>
-      <p class="muted">Demo registration form. Real patient records need secure backend storage.</p>
+    <div class="panel"><h3>Patient registration</h3><p class="muted">Demo registration form. Real patient records need secure backend storage.</p>
       <div class="field"><label>PATIENT NAME</label><input id="pName" placeholder="Enter patient name"></div>
       <div class="field"><label>AGE</label><input id="pAge" type="number" min="1" max="120" placeholder="Enter age"></div>
       <div class="field"><label>LANGUAGE</label><select id="pLang"><option>Telugu</option><option>English</option></select></div>
-      <button class="btn" onclick="addPatient()">Save demo registration</button>
-      <div id="patientMessage" class="muted" style="margin-top:12px"></div>
+      <button class="btn" onclick="addPatient()">Save demo registration</button><div id="patientMessage" class="muted" style="margin-top:12px"></div>
     </div>
-    <div class="panel">
-      <h3>Patient information</h3>
-      <p class="muted">Records added here remain only until this page is refreshed.</p>
-      <div id="patientList" class="empty">No patient registered in this session.</div>
-    </div>
+    <div class="panel"><h3>Patient information</h3><p class="muted">Records added here remain only until this page is refreshed.</p><div id="patientList" class="empty">No patient registered in this session.</div></div>
   </div>
 </section>
 
 <section class="page" id="scanner">
-  <div class="panel">
-    <h3>Prescription & tablet-strip scanner</h3>
-    <p class="muted">Upload an image to preview it. OCR, medicine identification and usage explanation are not yet connected.</p>
-    <div class="upload">
-      <div style="font-size:35px">📄</div>
-      <strong>Upload prescription or tablet strip</strong><br>
-      <span class="muted">Choose an image from your device</span><br>
-      <input type="file" accept="image/*" id="scanFile" onchange="previewImage(event)">
-      <img id="preview" class="preview" alt="Uploaded image preview">
-    </div>
+  <div class="panel"><h3>Prescription & tablet-strip scanner</h3><p class="muted">Upload an image to preview it. OCR, medicine identification and usage explanation are not yet connected.</p>
+    <div class="upload"><div style="font-size:35px">📄</div><strong>Upload prescription or tablet strip</strong><br><span class="muted">Choose an image from your device</span><br><input type="file" accept="image/*" id="scanFile" onchange="previewImage(event)"><img id="preview" class="preview" alt="Uploaded image preview"></div>
     <div class="notice">Medicine identification must be verified by a qualified healthcare professional. This prototype does not read prescriptions or recommend medicines.</div>
   </div>
 </section>
 
 <section class="page" id="health">
-  <div class="panel">
-    <h3>Smart health checkup</h3>
-    <p class="muted">Planned hand-placement health monitoring module.</p>
+  <div class="panel"><h3>Smart health checkup</h3><p class="muted">Planned hand-placement health monitoring module.</p>
     <div class="features">
       <div class="feature"><div class="ficon">🩺</div><h3>Blood pressure</h3><p>Requires a suitable validated BP monitor and controller integration.</p></div>
       <div class="feature"><div class="ficon">🌡️</div><h3>Body temperature</h3><p>Requires a suitable temperature sensor and calibration.</p></div>
@@ -293,9 +189,7 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 </section>
 
 <section class="page" id="doctor">
-  <div class="panel">
-    <h3>Doctor dashboard</h3>
-    <p class="muted">A preview of the planned doctor–patient connection.</p>
+  <div class="panel"><h3>Doctor dashboard</h3><p class="muted">A preview of the planned doctor–patient connection.</p>
     <div class="record"><strong>Patient queue</strong><p class="muted">Registered demo patients will appear in the patient registration module. Cloud connectivity is not yet configured.</p></div>
     <div class="record"><strong>Consultation workflow</strong><p class="muted">Planned: doctor reviews patient details, consults the patient and authorizes a medicine through a secure connected system.</p></div>
     <div class="notice">No doctor account, live consultation or prescription authorization is connected yet.</div>
@@ -303,393 +197,218 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 </section>
 
 <section class="page" id="dispenser">
-  <div class="panel">
-    <h3>Smart medicine dispenser</h3>
-    <p class="muted">Prototype interface for the planned controlled dispensing machine.</p>
-    <div class="dispenser">
-      <div class="machine">💊</div>
-      <div><strong>Medical Mithra Dispenser</strong><p class="muted">Controller connection: Not connected</p><span class="pill">Hardware integration pending</span></div>
-    </div>
+  <div class="panel"><h3>Smart medicine dispenser</h3><p class="muted">Prototype interface for the planned controlled dispensing machine.</p>
+    <div class="dispenser"><div class="machine">💊</div><div><strong>Medical Mithra Dispenser</strong><p class="muted">Controller connection: Not connected</p><span class="pill">Hardware integration pending</span></div></div>
     <div class="record"><strong>Planned dispensing logic</strong><p class="muted">Doctor-authorized medicine selection → verify compartment → dispense one tablet → confirm dispensing.</p></div>
     <div class="notice">The dispense button is intentionally not enabled. Real dispensing must be controlled by verified prescriptions, safety checks and connected hardware.</div>
   </div>
 </section>
-
 <footer>MEDICAL MITHRA · SMART RURAL HEALTHCARE · PROTOTYPE INTERFACE</footer>
 </main>
 </div>
 
 <script>
+const API_URL = "https://medical-mithra-ai.saichaithanyaec029.workers.dev/";
 const pages = ["dashboard","voice","patients","scanner","health","doctor","dispenser"];
 
 let patients = [];
+let messages = [];
 let recognition = null;
-let voiceRun = 0;
-let voiceName = "";
-let voiceAge = "";
+let voiceActive = false;
+let busy = false;
+let lastReply = "";
+let conversationLanguage = "te-IN";
 
-function showPage(name) {
-  stopVoice();
-
-  pages.forEach(p => {
-    document.getElementById(p).classList.toggle("active", p === name);
-  });
-
-  document.querySelectorAll(".nav button").forEach(b => {
-    b.classList.toggle("active", b.dataset.page === name);
-  });
-
-  const labels = {
-    dashboard:"Dashboard",
-    voice:"AI Voice Assistant",
-    patients:"Patient Registration",
-    scanner:"Prescription Scanner",
-    health:"Health Checkup",
-    doctor:"Doctor Dashboard",
-    dispenser:"Smart Dispenser"
-  };
-
-  document.getElementById("pageTitle").textContent = labels[name];
+function showPage(name){
+  if(name !== "voice") stopVoice();
+  pages.forEach(p=>document.getElementById(p).classList.toggle("active",p===name));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+  const labels={dashboard:"Dashboard",voice:"AI Voice Assistant",patients:"Patient Registration",scanner:"Prescription Scanner",health:"Health Checkup",doctor:"Doctor Dashboard",dispenser:"Smart Dispenser"};
+  document.getElementById("pageTitle").textContent=labels[name];
   document.getElementById("sidebar").classList.remove("open");
 }
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
 
-document.querySelectorAll(".nav button").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
-});
-
-function toggleMenu() {
-  document.getElementById("sidebar").classList.toggle("open");
+function safeText(value){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function safeText(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
-}
-
-function addPatient() {
-  const name = document.getElementById("pName").value.trim();
-  const age = Number(document.getElementById("pAge").value);
-  const lang = document.getElementById("pLang").value;
-
-  if (!name || !Number.isInteger(age) || age < 1 || age > 120) {
-    document.getElementById("patientMessage").textContent =
-      "Please enter a valid name and age.";
-    return;
+function addPatient(){
+  const name=document.getElementById("pName").value.trim();
+  const age=Number(document.getElementById("pAge").value);
+  const lang=document.getElementById("pLang").value;
+  if(!name||!Number.isInteger(age)||age<1||age>120){
+    document.getElementById("patientMessage").textContent="Please enter a valid name and age.";return;
   }
-
-  patients.push({name, age, lang});
+  patients.push({name,age,lang});
   renderPatients();
-
-  document.getElementById("pName").value = "";
-  document.getElementById("pAge").value = "";
-
-  document.getElementById("patientMessage").textContent =
-    "Demo registration added to this session.";
+  document.getElementById("pName").value="";
+  document.getElementById("pAge").value="";
+  document.getElementById("patientMessage").textContent="Demo registration added to this session.";
 }
 
-function renderPatients() {
-  document.getElementById("patientCount").textContent = patients.length;
+function renderPatients(){
+  document.getElementById("patientCount").textContent=patients.length;
+  const list=document.getElementById("patientList");
+  if(!patients.length){list.textContent="No patient registered in this session.";list.className="empty";return}
+  list.className="";
+  list.innerHTML=patients.map((p,i)=>`<div class="record"><strong>${i+1}. ${safeText(p.name)}</strong><br><span class="muted">Age: ${p.age} · Language: ${safeText(p.lang)}</span></div>`).join("");
+}
 
-  const list = document.getElementById("patientList");
+function addChatMessage(text,role){
+  const box=document.getElementById("conversation");
+  if(box.querySelector(".empty"))box.innerHTML="";
+  const wrap=document.createElement("div");
+  wrap.className="chat-label";
+  wrap.textContent=role==="user"?"YOU":"MEDICAL MITHRA AI";
+  const line=document.createElement("div");
+  line.className="chat-message "+(role==="user"?"user":"ai");
+  line.textContent=text;
+  box.appendChild(wrap);
+  box.appendChild(line);
+  box.scrollTop=box.scrollHeight;
+}
 
-  if (!patients.length) {
-    list.textContent = "No patient registered in this session.";
-    list.className = "empty";
-    return;
+function setVoiceStatus(text){
+  document.getElementById("voiceStatus").textContent=text;
+}
+
+async function askAI(userText){
+  if(busy)return;
+  busy=true;
+  document.getElementById("aiStatus").textContent="Thinking";
+  messages.push({role:"user",text:userText});
+  addChatMessage(userText,"user");
+  setVoiceStatus("Medical Mithra is thinking...");
+  try{
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:messages.slice(-20)})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||data.message||("Server error "+response.status));
+    if(!data.reply)throw new Error("The AI returned an empty response.");
+    const reply=String(data.reply).trim();
+    messages.push({role:"model",text:reply});
+    lastReply=reply;
+    addChatMessage(reply,"model");
+    document.getElementById("aiStatus").textContent="Online";
+    setVoiceStatus(voiceActive?"AI replied. Listening for your next message...":"AI reply received.");
+    if(voiceActive)await speak(reply);
+  }catch(error){
+    console.error("Medical Mithra AI error:",error);
+    addChatMessage("I couldn't connect just now. Please check your internet connection and try again. ("+error.message+")","model");
+    setVoiceStatus("Connection problem. Please try again.");
+    document.getElementById("aiStatus").textContent="Connection error";
+    if(messages.length && messages[messages.length-1].role==="user")messages.pop();
+  }finally{
+    busy=false;
+    if(voiceActive && !recognition)startListening();
   }
-
-  list.className = "";
-
-  list.innerHTML = patients.map((p, i) =>
-    `<div class="record">
-      <strong>${i+1}. ${safeText(p.name)}</strong><br>
-      <span class="muted">Age: ${p.age} · Language: ${safeText(p.lang)}</span>
-    </div>`
-  ).join("");
 }
 
-function say(textValue, lang, runId) {
-  return new Promise(resolve => {
-    if (runId !== voiceRun) {
-      resolve();
-      return;
-    }
+function sendTypedMessage(){
+  const input=document.getElementById("messageInput");
+  const text=input.value.trim();
+  if(!text||busy)return;
+  input.value="";
+  askAI(text);
+}
 
-    if (!("speechSynthesis" in window)) {
-      resolve();
-      return;
-    }
-
+function speak(text){
+  return new Promise(resolve=>{
+    if(!("speechSynthesis" in window)){resolve();return}
     speechSynthesis.cancel();
-
-    const utter = new SpeechSynthesisUtterance(textValue);
-    utter.lang = lang;
-    utter.rate = 0.9;
-
-    utter.onend = resolve;
-    utter.onerror = resolve;
-
+    const utter=new SpeechSynthesisUtterance(text);
+    utter.lang=conversationLanguage;
+    utter.rate=0.9;
+    utter.onend=resolve;
+    utter.onerror=resolve;
     speechSynthesis.speak(utter);
   });
 }
 
-function addConversation(textValue) {
-  const box = document.getElementById("conversation");
-
-  if (box.classList.contains("empty")) {
-    box.classList.remove("empty");
-    box.innerHTML = "";
-  }
-
-  const line = document.createElement("div");
-  line.className = "record";
-  line.textContent = textValue;
-  box.appendChild(line);
+function speakLastReply(){
+  if(lastReply)speak(lastReply);
 }
 
-function listenForAnswer(field, lang, runId) {
-  return new Promise(resolve => {
-    if (runId !== voiceRun) {
-      resolve(null);
-      return;
-    }
-
-    const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-      document.getElementById("voiceStatus").textContent =
-        "Speech recognition is not supported. Try a supported browser.";
-      resolve(null);
-      return;
-    }
-
-    const currentRecognition = new SpeechRecognition();
-    recognition = currentRecognition;
-
-    currentRecognition.lang = lang;
-    currentRecognition.continuous = false;
-    currentRecognition.interimResults = false;
-    currentRecognition.maxAlternatives = 1;
-
-    let finished = false;
-
-    function finish(value) {
-      if (finished) return;
-      finished = true;
-
-      if (recognition === currentRecognition) {
-        recognition = null;
-      }
-
-      resolve(value);
-    }
-
-    currentRecognition.onstart = () => {
-      if (runId === voiceRun) {
-        document.getElementById("voiceStatus").textContent =
-          "🎙 Listening... Please speak now.";
-      }
-    };
-
-    currentRecognition.onresult = event => {
-      const answer = event.results[0][0].transcript.trim();
-      finish(answer);
-    };
-
-    currentRecognition.onerror = event => {
-      finish({error:event.error});
-    };
-
-    currentRecognition.onend = () => {
-      if (!finished) {
-        finish({error:"no-speech"});
-      }
-    };
-
-    try {
-      currentRecognition.start();
-    } catch (error) {
-      finish({error:"start-failed"});
-    }
-  });
-}
-
-async function askQuestion(promptText, field, lang, runId) {
-  if (runId !== voiceRun) return null;
-
-  const status = document.getElementById("voiceStatus");
-
-  status.textContent = "Speaking...";
-  addConversation(promptText);
-
-  await say(promptText, lang, runId);
-
-  if (runId !== voiceRun) return null;
-
-  // Give the browser a moment to finish speech output
-  // before starting the next microphone session.
-  await new Promise(resolve => setTimeout(resolve, 500));
-
-  if (runId !== voiceRun) return null;
-
-  status.textContent = "Preparing microphone...";
-
-  return await listenForAnswer(field, lang, runId);
-}
-
-async function startVoice() {
-  stopVoice();
-
-  const runId = voiceRun;
-  const lang = document.getElementById("language").value;
-
-  voiceName = "";
-  voiceAge = "";
-
-  const conversation = document.getElementById("conversation");
-  conversation.innerHTML = "";
-  conversation.classList.add("empty");
-
-  const welcome = lang === "te-IN"
-    ? "నమస్కారం! మెడికల్ మిత్రకు స్వాగతం. మీ పేరు చెప్పండి."
-    : "Hello! Welcome to Medical Mithra. Please say your name.";
-
-  const nameResult = await askQuestion(welcome, "name", lang, runId);
-
-  if (runId !== voiceRun) return;
-
-  if (!nameResult || nameResult.error) {
-    showVoiceError(nameResult);
+function startVoice(){
+  if(voiceActive)return;
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){
+    setVoiceStatus("Speech recognition is not supported in this browser. Please type your message instead.");
     return;
   }
-
-  voiceName = nameResult;
-
-  const agePrompt = lang === "te-IN"
-    ? "ధన్యవాదాలు. ఇప్పుడు మీ వయస్సు చెప్పండి."
-    : "Thank you. Now please tell me your age.";
-
-  const ageResult = await askQuestion(agePrompt, "age", lang, runId);
-
-  if (runId !== voiceRun) return;
-
-  if (!ageResult || ageResult.error) {
-    showVoiceError(ageResult);
-    return;
-  }
-
-  const age = Number(ageResult.replace(/\D/g, ""));
-
-  if (!Number.isInteger(age) || age < 1 || age > 120) {
-    document.getElementById("voiceStatus").textContent =
-      "Could not understand a valid age. Please start again.";
-
-    await say(
-      lang === "te-IN"
-        ? "దయచేసి మీ వయస్సును మళ్లీ చెప్పండి."
-        : "Please say your age again.",
-      lang,
-      runId
-    );
-
-    return;
-  }
-
-  patients.push({
-    name:voiceName,
-    age:age,
-    lang:lang === "te-IN" ? "Telugu" : "English"
-  });
-
-  renderPatients();
-
-  addConversation("Registration completed successfully.");
-
-  document.getElementById("voiceStatus").textContent =
-    "✓ Registration completed successfully!";
-
-  await say(
-    lang === "te-IN"
-      ? "ధన్యవాదాలు. మీ నమోదు పూర్తయింది."
-      : "Thank you. Your registration is completed.",
-    lang,
-    runId
-  );
+  conversationLanguage=document.getElementById("language").value;
+  voiceActive=true;
+  messages=[];
+  document.getElementById("conversation").innerHTML="";
+  addChatMessage("Conversation started. You can speak now.","model");
+  setVoiceStatus("Starting microphone...");
+  startListening();
 }
 
-function showVoiceError(result) {
-  const status = document.getElementById("voiceStatus");
-
-  if (!result) {
-    status.textContent = "Assistant stopped.";
-    return;
-  }
-
-  if (result.error === "not-allowed" || result.error === "service-not-allowed") {
-    status.textContent =
-      "Microphone permission denied. Allow microphone access and try again.";
-  } else if (result.error === "no-speech") {
-    status.textContent =
-      "No speech detected. Press Start Assistant to try again.";
-  } else if (result.error === "audio-capture") {
-    status.textContent =
-      "Microphone not detected. Check your microphone connection.";
-  } else {
-    status.textContent =
-      "Voice recognition error: " + result.error + ". Please try again.";
-  }
-}
-
-function stopVoice() {
-  voiceRun++;
-
-  if (recognition) {
-    const oldRecognition = recognition;
-    recognition = null;
-
-    try {
-      oldRecognition.abort();
-    } catch (error) {}
-  }
-
-  if ("speechSynthesis" in window) {
-    speechSynthesis.cancel();
-  }
-
-  const status = document.getElementById("voiceStatus");
-
-  if (status) {
-    status.textContent = "Assistant stopped.";
-  }
-}
-
-function previewImage(event) {
-  const file = event.target.files && event.target.files[0];
-  const img = document.getElementById("preview");
-
-  if (!file) return;
-
-  if (!file.type.startsWith("image/")) {
-    alert("Please choose an image file.");
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    img.src = reader.result;
-    img.style.display = "block";
+function startListening(){
+  if(!voiceActive||busy||recognition)return;
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){voiceActive=false;return}
+  const current=new SpeechRecognition();
+  recognition=current;
+  current.lang=conversationLanguage;
+  current.continuous=false;
+  current.interimResults=false;
+  current.maxAlternatives=1;
+  current.onstart=()=>setVoiceStatus("🎙 Listening... Please speak.");
+  current.onresult=event=>{
+    const spoken=event.results[0][0].transcript.trim();
+    if(spoken)askAI(spoken);
   };
+  current.onerror=event=>{
+    if(recognition===current)recognition=null;
+    if(!voiceActive)return;
+    if(event.error==="not-allowed"||event.error==="service-not-allowed"){
+      voiceActive=false;
+      setVoiceStatus("Microphone permission denied. Allow microphone access and press Start again.");
+    }else if(event.error==="no-speech"){
+      setVoiceStatus("I didn't hear anything. Listening again...");
+      setTimeout(startListening,800);
+    }else{
+      setVoiceStatus("Microphone error: "+event.error+". You can type instead.");
+      setTimeout(startListening,1200);
+    }
+  };
+  current.onend=()=>{
+    if(recognition===current)recognition=null;
+    if(voiceActive&&!busy)setTimeout(startListening,500);
+  };
+  try{current.start()}catch(error){
+    if(recognition===current)recognition=null;
+    if(voiceActive)setTimeout(startListening,1000);
+  }
+}
 
+function stopVoice(){
+  voiceActive=false;
+  if(recognition){
+    const old=recognition;
+    recognition=null;
+    try{old.abort()}catch(error){}
+  }
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  setVoiceStatus("Conversation stopped. Press Start Conversation to begin again.");
+}
+
+function previewImage(event){
+  const file=event.target.files&&event.target.files[0];
+  const img=document.getElementById("preview");
+  if(!file)return;
+  if(!file.type.startsWith("image/")){alert("Please choose an image file.");return}
+  const reader=new FileReader();
+  reader.onload=()=>{img.src=reader.result;img.style.display="block"};
   reader.readAsDataURL(file);
 }
 </script>
 </body>
 </html>
-
