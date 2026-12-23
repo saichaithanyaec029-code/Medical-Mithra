@@ -6,23 +6,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Medical Mithra | Smart Rural Healthcare</title>
 <style>
-:root{
-  --navy:#10233f;--navy2:#19385b;--teal:#0eaa91;
-  --mint:#e8f8f4;--bg:#f4f7fa;--white:#fff;
-  --text:#1c2d42;--muted:#8290a2;--line:#e7edf2;
+:root {
+  --navy:#10233f;
+  --navy2:#19385b;
+  --teal:#0eaa91;
+  --mint:#e8f8f4;
+  --bg:#f4f7fa;
+  --white:#fff;
+  --text:#1c2d42;
+  --muted:#8290a2;
+  --line:#e7edf2;
   --shadow:0 12px 35px rgba(22,48,76,.07);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--text)}
 button,input,select{font:inherit}
 .app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:linear-gradient(160deg,var(--navy),#0b192e);color:white;padding:27px 18px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}
+.sidebar{
+  width:245px;background:linear-gradient(160deg,var(--navy),#0b192e);
+  color:white;padding:27px 18px;position:fixed;inset:0 auto 0 0;
+  z-index:5;display:flex;flex-direction:column
+}
 .brand{display:flex;align-items:center;gap:12px;padding:0 9px 32px}
-.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,#19c7a6,#087d91);display:grid;place-items:center;font-size:23px;box-shadow:0 7px 20px #08a98b55}
-.brand h2{font-size:18px;margin:0;letter-spacing:.2px}
+.logo{
+  width:43px;height:43px;border-radius:15px;
+  background:linear-gradient(135deg,#19c7a6,#087d91);
+  display:grid;place-items:center;font-size:23px;
+  box-shadow:0 7px 20px #08a98b55
+}
+.brand h2{font-size:18px;margin:0}
 .brand small{display:block;color:#9db4c9;font-size:10px;margin-top:4px;letter-spacing:1.5px}
 .nav-title{font-size:10px;color:#8197b0;letter-spacing:1.7px;padding:0 12px;margin:10px 0}
-.nav button{width:100%;border:0;background:transparent;color:#b9c9d8;padding:13px 14px;text-align:left;border-radius:12px;margin:3px 0;cursor:pointer;display:flex;gap:13px;align-items:center;transition:.25s}
+.nav button{
+  width:100%;border:0;background:transparent;color:#b9c9d8;
+  padding:13px 14px;text-align:left;border-radius:12px;
+  margin:3px 0;cursor:pointer;display:flex;gap:13px;align-items:center;
+  transition:.25s
+}
 .nav button:hover,.nav button.active{background:#ffffff15;color:white}
 .nav button.active{box-shadow:inset 3px 0 #20c6a6}
 .nav .ico{width:20px;text-align:center;font-size:17px}
@@ -41,8 +61,16 @@ h1{font-size:27px;margin:6px 0 0;letter-spacing:-.7px}
 .page{display:none;animation:appear .35s ease}
 .page.active{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.hero{background:linear-gradient(115deg,#102b4b,#176a70);border-radius:22px;padding:29px 32px;color:white;position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:23px}
-.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:-170px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.hero{
+  background:linear-gradient(115deg,#102b4b,#176a70);
+  border-radius:22px;padding:29px 32px;color:white;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);margin-bottom:23px
+}
+.hero:after{
+  content:"";position:absolute;width:280px;height:280px;
+  border:1px solid #ffffff20;border-radius:50%;right:8%;top:-170px;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06
+}
 .hero-content{position:relative;z-index:1;max-width:580px}
 .hero .tag{font-size:10px;letter-spacing:2px;color:#85e6d0;font-weight:800}
 .hero h2{font-size:26px;margin:12px 0 8px}
@@ -73,9 +101,20 @@ h1{font-size:27px;margin:6px 0 0;letter-spacing:-.7px}
 .panel h3{font-size:15px;margin:0 0 7px}
 .muted{color:var(--muted);font-size:12px;line-height:1.6}
 .grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
-.voice-card{background:linear-gradient(145deg,#102b4b,#155f68);border-radius:20px;padding:28px;color:white;text-align:center;overflow:hidden}
-.orb{width:112px;height:112px;margin:12px auto 20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8cf2db,#13bda4 48%,#087b86 75%);box-shadow:0 0 0 12px #ffffff0a,0 0 45px #17d4b288;display:grid;place-items:center;font-size:36px;animation:pulse 2.8s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 10px #ffffff0b,0 0 35px #17d4b255}50%{box-shadow:0 0 0 18px #ffffff08,0 0 55px #17d4b288}}
+.voice-card{
+  background:linear-gradient(145deg,#102b4b,#155f68);
+  border-radius:20px;padding:28px;color:white;text-align:center;overflow:hidden
+}
+.orb{
+  width:112px;height:112px;margin:12px auto 20px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#8cf2db,#13bda4 48%,#087b86 75%);
+  box-shadow:0 0 0 12px #ffffff0a,0 0 45px #17d4b288;
+  display:grid;place-items:center;font-size:36px;animation:pulse 2.8s infinite
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 10px #ffffff0b,0 0 35px #17d4b255}
+  50%{box-shadow:0 0 0 18px #ffffff08,0 0 55px #17d4b288}
+}
 .voice-card h2{font-size:20px;margin:0 0 8px}
 .voice-card p{color:#c4dfe3;font-size:12px;line-height:1.7}
 .voice-card .btn{margin:5px}
@@ -90,9 +129,6 @@ h1{font-size:27px;margin:6px 0 0;letter-spacing:-.7px}
 .upload input{max-width:100%;font-size:11px;margin-top:12px}
 .preview{max-width:100%;max-height:240px;display:none;margin:18px auto 0;border-radius:12px}
 .notice{padding:13px;border-radius:11px;background:#fff7e8;color:#85622c;font-size:11px;line-height:1.6;margin-top:13px}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{text-align:left;padding:13px 8px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-size:10px;letter-spacing:.6px}
 .empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}
 .dispenser{display:flex;align-items:center;gap:15px;padding:15px;background:#f7fafb;border-radius:13px;margin-top:13px}
 .machine{width:55px;height:65px;border-radius:10px;background:linear-gradient(140deg,#193c5c,#0d7f7c);display:grid;place-items:center;color:white;font-size:25px}
@@ -100,24 +136,28 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 .mobile-menu{display:none}
 @media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){
-.sidebar{width:245px;transform:translateX(-100%);transition:.3s}
-.sidebar.open{transform:translateX(0)}
-.main{margin-left:0;width:100%;padding:20px 16px}
-.mobile-menu{display:inline-block;border:0;background:white;border-radius:10px;padding:10px;margin-right:9px}
-.topbar{align-items:flex-start}.top-right .status{display:none}
-.grid2{grid-template-columns:1fr}
-.hero{padding:23px}.hero h2{font-size:22px}
-.stats{gap:9px}.stat{padding:13px}.stat h3{font-size:21px}
-.features{grid-template-columns:1fr 1fr;gap:10px}
-.feature{padding:14px}.feature p{font-size:10px}
+  .sidebar{width:245px;transform:translateX(-100%);transition:.3s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;width:100%;padding:20px 16px}
+  .mobile-menu{display:inline-block;border:0;background:white;border-radius:10px;padding:10px;margin-right:9px}
+  .topbar{align-items:flex-start}.top-right .status{display:none}
+  .grid2{grid-template-columns:1fr}
+  .hero{padding:23px}.hero h2{font-size:22px}
+  .stats{gap:9px}.stat{padding:13px}.stat h3{font-size:21px}
+  .features{grid-template-columns:1fr 1fr;gap:10px}
+  .feature{padding:14px}.feature p{font-size:10px}
 }
 @media(max-width:390px){.features{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="app">
+
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="logo">✚</div><div><h2>Medical Mithra</h2><small>SMART CARE • BETTER LIFE</small></div></div>
+  <div class="brand">
+    <div class="logo">✚</div>
+    <div><h2>Medical Mithra</h2><small>SMART CARE • BETTER LIFE</small></div>
+  </div>
   <div class="nav-title">WORKSPACE</div>
   <nav class="nav">
     <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
@@ -128,22 +168,35 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
     <button data-page="doctor"><span class="ico">⚕</span>Doctor Dashboard</button>
     <button data-page="dispenser"><span class="ico">▣</span>Smart Dispenser</button>
   </nav>
-  <div class="side-bottom"><small>PROJECT STATUS</small><strong>Medical Mithra Prototype</strong><span class="online">● Interface running</span></div>
+  <div class="side-bottom">
+    <small>PROJECT STATUS</small>
+    <strong>Medical Mithra Prototype</strong>
+    <span class="online">● Interface running</span>
+  </div>
 </aside>
 
 <main class="main">
 <header class="topbar">
-  <div><button class="mobile-menu" onclick="toggleMenu()">☰</button><span class="eyebrow">RURAL HEALTHCARE PLATFORM</span><h1 id="pageTitle">Dashboard</h1></div>
-  <div class="top-right"><div class="status"><span class="dot"></span>System interface online</div><div class="avatar">MM</div></div>
+  <div>
+    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    <span class="eyebrow">RURAL HEALTHCARE PLATFORM</span>
+    <h1 id="pageTitle">Dashboard</h1>
+  </div>
+  <div class="top-right">
+    <div class="status"><span class="dot"></span>System interface online</div>
+    <div class="avatar">MM</div>
+  </div>
 </header>
 
 <section class="page active" id="dashboard">
-  <div class="hero"><div class="hero-content">
-    <div class="tag">WELCOME TO MEDICAL MITHRA</div>
-    <h2>Healthcare made simpler for everyone.</h2>
-    <p>A voice-guided healthcare assistant designed to connect rural patients with doctors and accessible medical support.</p>
-    <button class="btn light" onclick="showPage('voice')">Start Voice Assistant →</button>
-  </div></div>
+  <div class="hero">
+    <div class="hero-content">
+      <div class="tag">WELCOME TO MEDICAL MITHRA</div>
+      <h2>Healthcare made simpler for everyone.</h2>
+      <p>A voice-guided healthcare assistant designed to connect rural patients with doctors and accessible medical support.</p>
+      <button class="btn light" onclick="showPage('voice')">Start Voice Assistant →</button>
+    </div>
+  </div>
   <div class="stats">
     <div class="stat"><div class="stat-top"><small>Registered this session</small><div class="stat-icon">♙</div></div><h3 id="patientCount">0</h3><span class="sub">Demo session records</span></div>
     <div class="stat"><div class="stat-top"><small>Voice assistant</small><div class="stat-icon">◉</div></div><h3>Ready</h3><span class="sub">Browser speech support required</span></div>
@@ -173,40 +226,63 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
       <div class="voice-status" id="voiceStatus">Waiting to start</div>
     </div>
     <div class="panel">
-      <h3>Voice preferences</h3><p class="muted">Choose the language for the guided voice demo.</p>
-      <div class="field"><label>LANGUAGE</label><select id="language"><option value="te-IN">Telugu</option><option value="en-IN">English</option></select></div>
+      <h3>Voice preferences</h3>
+      <p class="muted">Choose the language for the guided voice demo.</p>
+      <div class="field">
+        <label>LANGUAGE</label>
+        <select id="language">
+          <option value="te-IN">Telugu</option>
+          <option value="en-IN">English</option>
+        </select>
+      </div>
       <div class="field"><label>VOICE ASSISTANT</label><div class="record">● Guided registration prototype</div></div>
       <div class="notice">This is a scripted browser voice demo, not a connected AI medical assistant. Speech features depend on browser support and microphone permission.</div>
     </div>
   </div>
-  <div class="panel" style="margin-top:17px"><h3>Conversation</h3><div id="conversation" class="empty">Your voice conversation will appear here.</div></div>
+  <div class="panel" style="margin-top:17px">
+    <h3>Conversation</h3>
+    <div id="conversation" class="empty">Your voice conversation will appear here.</div>
+  </div>
 </section>
 
 <section class="page" id="patients">
   <div class="grid2">
     <div class="panel">
-      <h3>Patient registration</h3><p class="muted">Demo registration form. Real patient records need secure backend storage.</p>
+      <h3>Patient registration</h3>
+      <p class="muted">Demo registration form. Real patient records need secure backend storage.</p>
       <div class="field"><label>PATIENT NAME</label><input id="pName" placeholder="Enter patient name"></div>
       <div class="field"><label>AGE</label><input id="pAge" type="number" min="1" max="120" placeholder="Enter age"></div>
       <div class="field"><label>LANGUAGE</label><select id="pLang"><option>Telugu</option><option>English</option></select></div>
       <button class="btn" onclick="addPatient()">Save demo registration</button>
       <div id="patientMessage" class="muted" style="margin-top:12px"></div>
     </div>
-    <div class="panel"><h3>Patient information</h3><p class="muted">Records added here remain only until this page is refreshed.</p><div id="patientList" class="empty">No patient registered in this session.</div></div>
+    <div class="panel">
+      <h3>Patient information</h3>
+      <p class="muted">Records added here remain only until this page is refreshed.</p>
+      <div id="patientList" class="empty">No patient registered in this session.</div>
+    </div>
   </div>
 </section>
 
 <section class="page" id="scanner">
   <div class="panel">
-    <h3>Prescription & tablet-strip scanner</h3><p class="muted">Upload an image to preview it. OCR, medicine identification and usage explanation are not yet connected.</p>
-    <div class="upload"><div style="font-size:35px">📄</div><strong>Upload prescription or tablet strip</strong><br><span class="muted">Choose an image from your device</span><br><input type="file" accept="image/*" id="scanFile" onchange="previewImage(event)"><img id="preview" class="preview" alt="Uploaded image preview"></div>
+    <h3>Prescription & tablet-strip scanner</h3>
+    <p class="muted">Upload an image to preview it. OCR, medicine identification and usage explanation are not yet connected.</p>
+    <div class="upload">
+      <div style="font-size:35px">📄</div>
+      <strong>Upload prescription or tablet strip</strong><br>
+      <span class="muted">Choose an image from your device</span><br>
+      <input type="file" accept="image/*" id="scanFile" onchange="previewImage(event)">
+      <img id="preview" class="preview" alt="Uploaded image preview">
+    </div>
     <div class="notice">Medicine identification must be verified by a qualified healthcare professional. This prototype does not read prescriptions or recommend medicines.</div>
   </div>
 </section>
 
 <section class="page" id="health">
   <div class="panel">
-    <h3>Smart health checkup</h3><p class="muted">Planned hand-placement health monitoring module.</p>
+    <h3>Smart health checkup</h3>
+    <p class="muted">Planned hand-placement health monitoring module.</p>
     <div class="features">
       <div class="feature"><div class="ficon">🩺</div><h3>Blood pressure</h3><p>Requires a suitable validated BP monitor and controller integration.</p></div>
       <div class="feature"><div class="ficon">🌡️</div><h3>Body temperature</h3><p>Requires a suitable temperature sensor and calibration.</p></div>
@@ -218,7 +294,8 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 
 <section class="page" id="doctor">
   <div class="panel">
-    <h3>Doctor dashboard</h3><p class="muted">A preview of the planned doctor–patient connection.</p>
+    <h3>Doctor dashboard</h3>
+    <p class="muted">A preview of the planned doctor–patient connection.</p>
     <div class="record"><strong>Patient queue</strong><p class="muted">Registered demo patients will appear in the patient registration module. Cloud connectivity is not yet configured.</p></div>
     <div class="record"><strong>Consultation workflow</strong><p class="muted">Planned: doctor reviews patient details, consults the patient and authorizes a medicine through a secure connected system.</p></div>
     <div class="notice">No doctor account, live consultation or prescription authorization is connected yet.</div>
@@ -227,8 +304,12 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 
 <section class="page" id="dispenser">
   <div class="panel">
-    <h3>Smart medicine dispenser</h3><p class="muted">Prototype interface for the planned controlled dispensing machine.</p>
-    <div class="dispenser"><div class="machine">💊</div><div><strong>Medical Mithra Dispenser</strong><p class="muted">Controller connection: Not connected</p><span class="pill">Hardware integration pending</span></div></div>
+    <h3>Smart medicine dispenser</h3>
+    <p class="muted">Prototype interface for the planned controlled dispensing machine.</p>
+    <div class="dispenser">
+      <div class="machine">💊</div>
+      <div><strong>Medical Mithra Dispenser</strong><p class="muted">Controller connection: Not connected</p><span class="pill">Hardware integration pending</span></div>
+    </div>
     <div class="record"><strong>Planned dispensing logic</strong><p class="muted">Doctor-authorized medicine selection → verify compartment → dispense one tablet → confirm dispensing.</p></div>
     <div class="notice">The dispense button is intentionally not enabled. Real dispensing must be controlled by verified prescriptions, safety checks and connected hardware.</div>
   </div>
@@ -237,131 +318,378 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 <footer>MEDICAL MITHRA · SMART RURAL HEALTHCARE · PROTOTYPE INTERFACE</footer>
 </main>
 </div>
+
 <script>
-const pages=["dashboard","voice","patients","scanner","health","doctor","dispenser"];
-let patients=[];
-let recognition=null;
-let speaking=false;
-let voiceStep=0;
-let voiceName="";
-let voiceAge="";
-function showPage(name){
-  pages.forEach(p=>document.getElementById(p).classList.toggle("active",p===name));
-  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
-  const labels={dashboard:"Dashboard",voice:"AI Voice Assistant",patients:"Patient Registration",scanner:"Prescription Scanner",health:"Health Checkup",doctor:"Doctor Dashboard",dispenser:"Smart Dispenser"};
-  document.getElementById("pageTitle").textContent=labels[name];
-  document.getElementById("sidebar").classList.remove("open");
+const pages = ["dashboard","voice","patients","scanner","health","doctor","dispenser"];
+
+let patients = [];
+let recognition = null;
+let voiceRun = 0;
+let voiceName = "";
+let voiceAge = "";
+
+function showPage(name) {
   stopVoice();
+
+  pages.forEach(p => {
+    document.getElementById(p).classList.toggle("active", p === name);
+  });
+
+  document.querySelectorAll(".nav button").forEach(b => {
+    b.classList.toggle("active", b.dataset.page === name);
+  });
+
+  const labels = {
+    dashboard:"Dashboard",
+    voice:"AI Voice Assistant",
+    patients:"Patient Registration",
+    scanner:"Prescription Scanner",
+    health:"Health Checkup",
+    doctor:"Doctor Dashboard",
+    dispenser:"Smart Dispenser"
+  };
+
+  document.getElementById("pageTitle").textContent = labels[name];
+  document.getElementById("sidebar").classList.remove("open");
 }
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function toggleMenu(){document.getElementById("sidebar").classList.toggle("open")}
-function safeText(value){
-  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.querySelectorAll(".nav button").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("open");
 }
-function addPatient(){
-  const name=document.getElementById("pName").value.trim();
-  const age=Number(document.getElementById("pAge").value);
-  const lang=document.getElementById("pLang").value;
-  if(!name||!Number.isInteger(age)||age<1||age>120){
-    document.getElementById("patientMessage").textContent="Please enter a valid name and age.";
+
+function safeText(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function addPatient() {
+  const name = document.getElementById("pName").value.trim();
+  const age = Number(document.getElementById("pAge").value);
+  const lang = document.getElementById("pLang").value;
+
+  if (!name || !Number.isInteger(age) || age < 1 || age > 120) {
+    document.getElementById("patientMessage").textContent =
+      "Please enter a valid name and age.";
     return;
   }
-  patients.push({name,age,lang});
+
+  patients.push({name, age, lang});
   renderPatients();
-  document.getElementById("pName").value="";
-  document.getElementById("pAge").value="";
-  document.getElementById("patientMessage").textContent="Demo registration added to this session.";
+
+  document.getElementById("pName").value = "";
+  document.getElementById("pAge").value = "";
+
+  document.getElementById("patientMessage").textContent =
+    "Demo registration added to this session.";
 }
-function renderPatients(){
-  document.getElementById("patientCount").textContent=patients.length;
-  const list=document.getElementById("patientList");
-  if(!patients.length){list.textContent="No patient registered in this session.";list.className="empty";return}
-  list.className="";
-  list.innerHTML=patients.map((p,i)=>`<div class="record"><strong>${i+1}. ${safeText(p.name)}</strong><br><span class="muted">Age: ${p.age} · Language: ${safeText(p.lang)}</span></div>`).join("");
+
+function renderPatients() {
+  document.getElementById("patientCount").textContent = patients.length;
+
+  const list = document.getElementById("patientList");
+
+  if (!patients.length) {
+    list.textContent = "No patient registered in this session.";
+    list.className = "empty";
+    return;
+  }
+
+  list.className = "";
+
+  list.innerHTML = patients.map((p, i) =>
+    `<div class="record">
+      <strong>${i+1}. ${safeText(p.name)}</strong><br>
+      <span class="muted">Age: ${p.age} · Language: ${safeText(p.lang)}</span>
+    </div>`
+  ).join("");
 }
-function say(textValue,lang){
-  return new Promise(resolve=>{
-    if(!("speechSynthesis" in window)){resolve();return}
+
+function say(textValue, lang, runId) {
+  return new Promise(resolve => {
+    if (runId !== voiceRun) {
+      resolve();
+      return;
+    }
+
+    if (!("speechSynthesis" in window)) {
+      resolve();
+      return;
+    }
+
     speechSynthesis.cancel();
-    const utter=new SpeechSynthesisUtterance(textValue);
-    utter.lang=lang;utter.rate=.9;
-    utter.onend=resolve;utter.onerror=resolve;
+
+    const utter = new SpeechSynthesisUtterance(textValue);
+    utter.lang = lang;
+    utter.rate = 0.9;
+
+    utter.onend = resolve;
+    utter.onerror = resolve;
+
     speechSynthesis.speak(utter);
   });
 }
-function addConversation(textValue){
-  const box=document.getElementById("conversation");
-  if(box.classList.contains("empty")){box.classList.remove("empty");box.innerHTML=""}
-  const line=document.createElement("div");
-  line.className="record";
-  line.textContent=textValue;
+
+function addConversation(textValue) {
+  const box = document.getElementById("conversation");
+
+  if (box.classList.contains("empty")) {
+    box.classList.remove("empty");
+    box.innerHTML = "";
+  }
+
+  const line = document.createElement("div");
+  line.className = "record";
+  line.textContent = textValue;
   box.appendChild(line);
 }
-async function askVoice(promptText,field,lang){
-  document.getElementById("voiceStatus").textContent=promptText;
+
+function listenForAnswer(field, lang, runId) {
+  return new Promise(resolve => {
+    if (runId !== voiceRun) {
+      resolve(null);
+      return;
+    }
+
+    const SpeechRecognition =
+      window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+      document.getElementById("voiceStatus").textContent =
+        "Speech recognition is not supported. Try a supported browser.";
+      resolve(null);
+      return;
+    }
+
+    const currentRecognition = new SpeechRecognition();
+    recognition = currentRecognition;
+
+    currentRecognition.lang = lang;
+    currentRecognition.continuous = false;
+    currentRecognition.interimResults = false;
+    currentRecognition.maxAlternatives = 1;
+
+    let finished = false;
+
+    function finish(value) {
+      if (finished) return;
+      finished = true;
+
+      if (recognition === currentRecognition) {
+        recognition = null;
+      }
+
+      resolve(value);
+    }
+
+    currentRecognition.onstart = () => {
+      if (runId === voiceRun) {
+        document.getElementById("voiceStatus").textContent =
+          "🎙 Listening... Please speak now.";
+      }
+    };
+
+    currentRecognition.onresult = event => {
+      const answer = event.results[0][0].transcript.trim();
+      finish(answer);
+    };
+
+    currentRecognition.onerror = event => {
+      finish({error:event.error});
+    };
+
+    currentRecognition.onend = () => {
+      if (!finished) {
+        finish({error:"no-speech"});
+      }
+    };
+
+    try {
+      currentRecognition.start();
+    } catch (error) {
+      finish({error:"start-failed"});
+    }
+  });
+}
+
+async function askQuestion(promptText, field, lang, runId) {
+  if (runId !== voiceRun) return null;
+
+  const status = document.getElementById("voiceStatus");
+
+  status.textContent = "Speaking...";
   addConversation(promptText);
-  await say(promptText,lang);
-  if(!("SpeechRecognition" in window||"webkitSpeechRecognition" in window)){
-    document.getElementById("voiceStatus").textContent="Speech recognition is not supported in this browser.";
+
+  await say(promptText, lang, runId);
+
+  if (runId !== voiceRun) return null;
+
+  // Give the browser a moment to finish speech output
+  // before starting the next microphone session.
+  await new Promise(resolve => setTimeout(resolve, 500));
+
+  if (runId !== voiceRun) return null;
+
+  status.textContent = "Preparing microphone...";
+
+  return await listenForAnswer(field, lang, runId);
+}
+
+async function startVoice() {
+  stopVoice();
+
+  const runId = voiceRun;
+  const lang = document.getElementById("language").value;
+
+  voiceName = "";
+  voiceAge = "";
+
+  const conversation = document.getElementById("conversation");
+  conversation.innerHTML = "";
+  conversation.classList.add("empty");
+
+  const welcome = lang === "te-IN"
+    ? "నమస్కారం! మెడికల్ మిత్రకు స్వాగతం. మీ పేరు చెప్పండి."
+    : "Hello! Welcome to Medical Mithra. Please say your name.";
+
+  const nameResult = await askQuestion(welcome, "name", lang, runId);
+
+  if (runId !== voiceRun) return;
+
+  if (!nameResult || nameResult.error) {
+    showVoiceError(nameResult);
     return;
   }
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  recognition=new SR();
-  recognition.lang=lang;
-  recognition.interimResults=false;
-  recognition.maxAlternatives=1;
-  recognition.onresult=async e=>{
-    const answer=e.results[0][0].transcript.trim();
-    addConversation("You: "+answer);
-    if(field==="name")voiceName=answer;
-    if(field==="age")voiceAge=answer.replace(/\D/g,"");
-    recognition=null;
-    if(field==="name"){
-      await askVoice(lang==="te-IN"?"మీ వయస్సు ఎంత?":"What is your age?","age",lang);
-    }else{
-      const age=Number(voiceAge);
-      if(!voiceName||!Number.isInteger(age)||age<1||age>120){
-        document.getElementById("voiceStatus").textContent="Could not verify the details. Please try again.";
-        await say(lang==="te-IN"?"దయచేసి మళ్లీ ప్రయత్నించండి.":"Please try again.",lang);
-        return;
-      }
-      patients.push({name:voiceName,age,lang:lang==="te-IN"?"Telugu":"English"});
-      renderPatients();
-      addConversation("Registration completed for this demo session.");
-      document.getElementById("voiceStatus").textContent="Demo registration completed.";
-      await say(lang==="te-IN"?"ధన్యవాదాలు. నమోదు పూర్తయింది.":"Thank you. Registration completed.",lang);
-    }
+
+  voiceName = nameResult;
+
+  const agePrompt = lang === "te-IN"
+    ? "ధన్యవాదాలు. ఇప్పుడు మీ వయస్సు చెప్పండి."
+    : "Thank you. Now please tell me your age.";
+
+  const ageResult = await askQuestion(agePrompt, "age", lang, runId);
+
+  if (runId !== voiceRun) return;
+
+  if (!ageResult || ageResult.error) {
+    showVoiceError(ageResult);
+    return;
+  }
+
+  const age = Number(ageResult.replace(/\D/g, ""));
+
+  if (!Number.isInteger(age) || age < 1 || age > 120) {
+    document.getElementById("voiceStatus").textContent =
+      "Could not understand a valid age. Please start again.";
+
+    await say(
+      lang === "te-IN"
+        ? "దయచేసి మీ వయస్సును మళ్లీ చెప్పండి."
+        : "Please say your age again.",
+      lang,
+      runId
+    );
+
+    return;
+  }
+
+  patients.push({
+    name:voiceName,
+    age:age,
+    lang:lang === "te-IN" ? "Telugu" : "English"
+  });
+
+  renderPatients();
+
+  addConversation("Registration completed successfully.");
+
+  document.getElementById("voiceStatus").textContent =
+    "✓ Registration completed successfully!";
+
+  await say(
+    lang === "te-IN"
+      ? "ధన్యవాదాలు. మీ నమోదు పూర్తయింది."
+      : "Thank you. Your registration is completed.",
+    lang,
+    runId
+  );
+}
+
+function showVoiceError(result) {
+  const status = document.getElementById("voiceStatus");
+
+  if (!result) {
+    status.textContent = "Assistant stopped.";
+    return;
+  }
+
+  if (result.error === "not-allowed" || result.error === "service-not-allowed") {
+    status.textContent =
+      "Microphone permission denied. Allow microphone access and try again.";
+  } else if (result.error === "no-speech") {
+    status.textContent =
+      "No speech detected. Press Start Assistant to try again.";
+  } else if (result.error === "audio-capture") {
+    status.textContent =
+      "Microphone not detected. Check your microphone connection.";
+  } else {
+    status.textContent =
+      "Voice recognition error: " + result.error + ". Please try again.";
+  }
+}
+
+function stopVoice() {
+  voiceRun++;
+
+  if (recognition) {
+    const oldRecognition = recognition;
+    recognition = null;
+
+    try {
+      oldRecognition.abort();
+    } catch (error) {}
+  }
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  const status = document.getElementById("voiceStatus");
+
+  if (status) {
+    status.textContent = "Assistant stopped.";
+  }
+}
+
+function previewImage(event) {
+  const file = event.target.files && event.target.files[0];
+  const img = document.getElementById("preview");
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please choose an image file.");
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    img.src = reader.result;
+    img.style.display = "block";
   };
-  recognition.onerror=e=>{
-    document.getElementById("voiceStatus").textContent="Microphone or speech error: "+e.error;
-    recognition=null;
-  };
-  recognition.onend=()=>{if(recognition)recognition=null};
-  try{recognition.start()}catch(e){document.getElementById("voiceStatus").textContent="Could not start microphone. Try again."}
-}
-async function startVoice(){
-  stopVoice();
-  const lang=document.getElementById("language").value;
-  voiceName="";voiceAge="";
-  document.getElementById("conversation").innerHTML="";
-  document.getElementById("conversation").classList.add("empty");
-  const welcome=lang==="te-IN"?"నమస్కారం! మెడికల్ మిత్రకు స్వాగతం. మీ పేరు చెప్పండి.":"Hello! Welcome to Medical Mithra. Please say your name.";
-  await askVoice(welcome,"name",lang);
-}
-function stopVoice(){
-  if(recognition){try{recognition.abort()}catch(e){}recognition=null}
-  if("speechSynthesis" in window)speechSynthesis.cancel();
-  document.getElementById("voiceStatus").textContent="Assistant stopped";
-}
-function previewImage(event){
-  const file=event.target.files&&event.target.files[0];
-  const img=document.getElementById("preview");
-  if(!file)return;
-  if(!file.type.startsWith("image/")){alert("Please choose an image file.");return}
-  const reader=new FileReader();
-  reader.onload=()=>{img.src=reader.result;img.style.display="block"};
+
   reader.readAsDataURL(file);
 }
 </script>
 </body>
 </html>
+
