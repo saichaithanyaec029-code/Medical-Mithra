@@ -165,7 +165,9 @@
       const topic = topics.find(x => x.re.test(s));
       if (topic) {
         state.topic = topic.id;
-        return result(en ? topic.en : topic.te, false);
+        const statedDuration = extractDuration(s);
+        if (statedDuration) state.details.duration = statedDuration;
+        return result(next(), false);
       }
       return result(en ? "I am listening. Tell me your main symptom and when it started." : "నేను వింటున్నాను. మీ ప్రధాన సమస్య ఏమిటి, ఎప్పటి నుంచి ఉందో చెప్పండి.", false);
     }
