@@ -94,6 +94,106 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
  .features{gap:9px}.feature{padding:13px}
 }
 @media(max-width:390px){.features{grid-template-columns:1fr}}
+
+/* MEDICAL MITHRA — immersive medical motion theme */
+:root{
+ --navy:#07172d;--navy2:#102d4b;--teal:#13d6b0;--mint:#e3fff7;
+ --bg:#071426;--white:#10243b;--text:#eaf6ff;--muted:#9bb3c9;--line:#25425b;
+ --shadow:0 16px 45px #0007;
+}
+html{scroll-behavior:smooth}
+body{
+ background:radial-gradient(ellipse at 12% 8%,#0d4050 0,transparent 34%),
+ radial-gradient(ellipse at 90% 88%,#172d58 0,transparent 35%),#071426;
+ color:var(--text);overflow-x:hidden;
+}
+body:before,body:after{
+ content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;
+ filter:blur(2px);opacity:.22;animation:ambientDrift 18s ease-in-out infinite alternate;
+}
+body:before{width:340px;height:340px;top:8%;right:-130px;background:radial-gradient(circle,#13d6b0 0,transparent 68%)}
+body:after{width:420px;height:420px;bottom:-180px;left:12%;background:radial-gradient(circle,#368bff 0,transparent 68%);animation-delay:-8s}
+@keyframes ambientDrift{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(-55px,35px,0) scale(1.18)}}
+.sidebar{background:linear-gradient(165deg,#0d2946 0%,#071426 68%,#062e37 100%);border-right:1px solid #ffffff12;box-shadow:12px 0 45px #0003}
+.logo{animation:logoGlow 3s ease-in-out infinite;position:relative}
+@keyframes logoGlow{0%,100%{box-shadow:0 0 16px #10d6b077,0 0 0 0 #10d6b022}50%{box-shadow:0 0 34px #10d6b0bb,0 0 0 9px #10d6b018}}
+.nav button{position:relative;overflow:hidden}
+.nav button:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,#ffffff12,transparent);transform:translateX(-110%);transition:transform .55s}
+.nav button:hover:after{transform:translateX(110%)}
+.main{position:relative}
+.eyebrow,.tag{ text-shadow:0 0 18px #13d6b077}
+.status,.stat,.panel,.feature{background:linear-gradient(145deg,#132b43eF,#0d2035f2);border-color:#29465f;color:var(--text);box-shadow:0 12px 34px #0003,inset 0 1px #ffffff08}
+.status{color:#c5d9e9}
+.dot{box-shadow:0 0 12px #18e0a7;animation:dotBeat 1.7s infinite}
+@keyframes dotBeat{0%,100%{box-shadow:0 0 0 0 #18bd9170}50%{box-shadow:0 0 0 7px #18bd9100}}
+.avatar,.stat-icon,.ficon{background:linear-gradient(135deg,#153e53,#12675f);color:#8fffe2;box-shadow:inset 0 0 18px #24e3c01c}
+.hero{background:linear-gradient(115deg,#0b2441eF,#075c62eF 60%,#087c78);border:1px solid #4af3d333;box-shadow:0 20px 55px #0005,0 0 35px #0bd7b01a;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background:linear-gradient(90deg,transparent 49.8%,#9fffee 50%,transparent 50.2%);background-size:46px 100%;mask-image:linear-gradient(90deg,transparent,black,transparent);animation:scanGrid 9s linear infinite}
+@keyframes scanGrid{from{background-position:0 0}to{background-position:92px 0}}
+.hero:after{animation:ringOrbit 22s linear infinite}
+@keyframes ringOrbit{to{transform:rotate(360deg)}}
+.btn{background:linear-gradient(110deg,#10b99a,#10a9c0);box-shadow:0 7px 22px #0bb99a30;transition:transform .25s,box-shadow .25s,filter .25s}
+.btn:hover{transform:translateY(-3px) scale(1.025);box-shadow:0 12px 28px #0bb99a55}
+.btn:active{transform:scale(.97)}
+.btn.light,.btn.outline{background:linear-gradient(135deg,#effffb,#c9fff0);color:#075b56}
+.stat,.feature,.panel{backdrop-filter:blur(12px)}
+.stat{animation:riseIn .65s both;transition:transform .3s,border-color .3s,box-shadow .3s}
+.stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}.stat:nth-child(4){animation-delay:.24s}
+.feature{animation:riseIn .7s both;transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
+.feature:nth-child(2){animation-delay:.07s}.feature:nth-child(3){animation-delay:.14s}.feature:nth-child(4){animation-delay:.21s}.feature:nth-child(5){animation-delay:.28s}.feature:nth-child(6){animation-delay:.35s}
+.feature:after{content:"";position:absolute;width:130px;height:130px;right:-75px;top:-75px;border-radius:50%;background:#17d6b01b;transition:transform .5s}
+.feature:hover{transform:translateY(-7px) scale(1.018);border-color:#23dfc0;box-shadow:0 18px 38px #0005,0 0 22px #0fd6b01c}
+.feature:hover:after{transform:scale(2.1)}
+.feature h3,.panel h3,.stat h3{color:#f0fbff}
+.stat small,.feature p,.muted,.stat .sub{color:#a6bdd0}
+.ficon{animation:iconFloat 4s ease-in-out infinite}
+.feature:nth-child(2n) .ficon{animation-delay:-2s}
+@keyframes iconFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(4deg)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.page.active{animation:pageReveal .55s cubic-bezier(.2,.75,.25,1)}
+@keyframes pageReveal{from{opacity:0;transform:translateY(13px) scale(.995);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.voice-card{background:radial-gradient(circle at 50% 35%,#135b68,#0c2b49 65%,#081a30);border:1px solid #35e8ca55;box-shadow:0 18px 55px #0005,inset 0 0 35px #20d8bd12;position:relative;overflow:hidden}
+.voice-card:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,#21dfc01a,transparent 30%);animation:cardHalo 12s linear infinite;pointer-events:none}
+@keyframes cardHalo{to{transform:rotate(360deg)}}
+.voice-card>*{position:relative;z-index:1}
+.orb{position:relative;animation:pulse 2.3s ease-in-out infinite,orbBob 4s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;inset:-13px;border:1px solid #69ffe777;border-radius:50%;animation:orbWave 2.8s ease-out infinite}
+.orb:after{inset:-25px;animation-delay:1.4s}
+@keyframes orbWave{0%{transform:scale(.82);opacity:.75}100%{transform:scale(1.35);opacity:0}}
+@keyframes orbBob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.chatbox{background:#091a2c;border-color:#29465f}
+.chat.model{background:#142c43;border-color:#31516a;color:#e6f4ff;animation:chatPop .35s both}
+.chat.user{background:linear-gradient(120deg,#0c806e,#126b79);color:white;animation:chatPop .35s both}
+@keyframes chatPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.field label{color:#a9c2d5}
+.field input,.field select,.field textarea,.chat-input input{background:#0a1c30;color:#effaff;border-color:#2a4963}
+.field input::placeholder,.field textarea::placeholder,.chat-input input::placeholder{color:#7894aa}
+.field input:focus,.field select:focus,.field textarea:focus,.chat-input input:focus{border-color:#20dabb;box-shadow:0 0 0 3px #13d6b01c}
+.record{background:#10283e;border-color:#2b4a63;color:#e8f6ff}
+.notice{background:#3c321e;color:#f6dca4;border:1px solid #9a783b55}
+.upload{background:#0b1d30;border-color:#31536d}
+.pill{background:#123e43;color:#85ffe2}
+.dispenser{background:#0b1d30}
+.machine{box-shadow:0 0 25px #10c9ad33;animation:machineGlow 3s ease-in-out infinite}
+@keyframes machineGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+.empty{color:#9bb3c9}
+footer{color:#718da5}
+@media(max-width:700px){
+ body:before{width:220px;height:220px;right:-110px}
+ body:after{width:260px;height:260px;left:-120px}
+ .sidebar{box-shadow:18px 0 45px #0008}
+ .main{padding:18px 14px 32px}
+ .hero{border-radius:18px}
+ .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature{min-height:145px}
+ .orb{width:100px;height:100px}
+ .panel,.stat,.feature{box-shadow:0 10px 26px #0004}
+}
+@media(max-width:390px){.features{grid-template-columns:1fr}.feature{min-height:unset}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
@@ -265,7 +365,7 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 </main>
 </div>
 
-<script src="offline-ai.js?v=10"></script>
+<script src="offline-ai.js?v=11"></script>
 <script src="catalogue-loader.js?v=1"></script>
 <script>
 /* MEDICAL MITHRA OFFLINE AI */
