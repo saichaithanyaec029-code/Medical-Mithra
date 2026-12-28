@@ -42,7 +42,7 @@ function answerPending(s){
  if(p==="conditions"){d.conditions=isNone(s)?"none":s;state.pending=null;return;}
  if(p==="allergies"){d.allergies=isNone(s)?"none":s;state.pending=null;return;}
 }
-function response(reply,urgentFlag){return {reply,urgent:!!urgentFlag,details:Object.assign({},state.details)};}
+function response(reply,urgentFlag){return {reply,urgent:!!urgentFlag,completed:!!state.completed,topic:state.topic,details:Object.assign({},state.details)};}
 function next(){
  const en=state.language==="en",d=state.details;
  if(!d.duration){state.pending="duration";return en?"When did this start?":"ఇది ఎప్పటి నుంచి ఉంది?";}
