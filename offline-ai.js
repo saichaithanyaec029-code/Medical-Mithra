@@ -36,7 +36,7 @@
   ];
 
   const blankDetails = () => ({
-    age:null, duration:null, onset:null, severity:null,
+    chiefComplaint:null, age:null, duration:null, onset:null, severity:null,
     otherSymptoms:null, conditions:null, allergies:null, medicines:null
   });
   const blankState = () => ({
@@ -99,7 +99,7 @@
     const labels = en
       ? ["Main concern: ","Duration: ","Sudden onset: ","Severity: ","Other symptoms: ","Age: ","Long-term conditions: ","Medicine allergies: ","Current medicines: "]
       : ["ప్రధాన సమస్య: ","ఎప్పటి నుంచి: ","ఒక్కసారిగా మొదలైందా: ","తీవ్రత: ","ఇతర లక్షణాలు: ","వయస్సు: ","దీర్ఘకాలిక సమస్యలు: ","మందుల అలర్జీలు: ","ప్రస్తుతం వాడుతున్న మందులు: "];
-    const values = [state.topic || "-",d.duration || "-",d.onset || "-",d.severity || "-",d.otherSymptoms || "-",d.age === null ? "-" : String(d.age),d.conditions || "-",d.allergies || "-",d.medicines || "-"];
+    const values = [d.chiefComplaint || state.topic || "-",d.duration || "-",d.onset || "-",d.severity || "-",d.otherSymptoms || "-",d.age === null ? "-" : String(d.age),d.conditions || "-",d.allergies || "-",d.medicines || "-"];
     return labels.map((label,i)=>label+values[i]).join("\n");
   }
 
@@ -155,11 +155,12 @@
 
     if (state.completed) {
       const newTopic = topics.find(x => x.re.test(s));
-      if (newTopic) {
+      if (newTopic || /నొప్పి|మంట|దురద|దద్దుర్లు|వాపు|తల తిరుగు|బలహీనత|అలసట|pain|ache|itch|rash|swelling|dizzy|weakness|fatigue|bleeding|urine|stool|eye|ear|tooth|back|joint|throat|skin|chills|burning|period|menstrual/i.test(s)) {
         state = blankState();
         state.language = en ? "en" : "te";
-        state.topic = newTopic.id;
-        return result(en ? newTopic.en : newTopic.te, false);
+        state.topic = newTopic ? newTopic.id : "other";
+        state.details.chiefComplaint = s;
+        return result(newTopic ? (en ? newTopic.en : newTopic.te) : (en ? "Please tell me when this symptom started." : "ఈ లక్షణం ఎప్పటి నుంచి ఉందో చెప్పండి."), false);
       }
       return result(en ? "This symptom intake is complete. Describe a new symptom to start another assessment." : "ఈ లక్షణాల వివరాల సేకరణ పూర్తయింది. మరో సమస్య ఉంటే దాన్ని వివరించండి.", false);
     }
@@ -168,11 +169,19 @@
       const topic = topics.find(x => x.re.test(s));
       if (topic) {
         state.topic = topic.id;
+        state.details.chiefComplaint = s;
         const statedDuration = extractDuration(s);
         if (statedDuration) state.details.duration = statedDuration;
         return result(next(), false);
       }
-      return result(en ? "I am listening. Tell me your main symptom and when it started." : "నేను వింటున్నాను. మీ ప్రధాన సమస్య ఏమిటి, ఎప్పటి నుంచి ఉందో చెప్పండి.", false);
+      if (/నొప్పి|నొప్పిగా|మంట|దురద|దద్దుర్లు|వాపు|తల తిరుగు|తలతిరుగు|బలహీనత|నీరుగార|అలసట|రక్తం|మూత్రం|మలంలో|కంటి|చెవి|పంటి|పళ్ళు|వెన్ను|నడుము|కీళ్ల|గొంతు|చర్మం|శరీరం|చలి|వణుకు|ఆకలి|నిద్ర|pain|ache|itch|rash|swelling|dizzy|dizziness|weakness|fatigue|tired|bleeding|urine|urinary|stool|eye|ear|tooth|teeth|back|joint|throat|skin|body|chills|shivering|appetite|sleep|burning|discharge|period|menstrual|breast|lump|sore|ulcer|cramp/i.test(s)) {
+        state.topic = "other";
+        state.details.chiefComplaint = s;
+        const statedDuration = extractDuration(s);
+        if (statedDuration) state.details.duration = statedDuration;
+        return result(next(), false);
+      }
+      return result(en ? "Please describe the symptom in your own words, including which part of the body is affected." : "మీకు ఉన్న లక్షణాన్ని మీ మాటల్లో వివరించండి. శరీరంలో ఏ భాగంలో ఇబ్బంది ఉందో కూడా చెప్పండి.", false);
     }
 
     const age = extractAge(s, state.pending === "age");
