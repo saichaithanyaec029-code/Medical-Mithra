@@ -210,6 +210,15 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
   </div>
   <div class="notice">This is currently an image preview only. OCR, tablet identification and prescription verification are not yet connected. A qualified healthcare professional must verify medicines.</div>
  </div>
+ <div class="panel" style="margin-top:16px">
+  <h3>India Medicine Reference Search</h3>
+  <p class="muted">Search the uploaded Common Drug Codes for India catalogue by brand or generic name.</p>
+  <div class="field"><label>MEDICINE NAME</label><input id="catalogueQuery" placeholder="Example: paracetamol" onkeydown="if(event.key==='Enter')searchCatalogue()"></div>
+  <button class="btn" onclick="searchCatalogue()">Search medicine catalogue</button>
+  <p class="muted" id="catalogueStatus" aria-live="polite">Medicine catalogue will load when you search.</p>
+  <div id="catalogueResults" aria-live="polite"></div>
+  <div class="notice">Reference information only. This catalogue does not confirm that a medicine is suitable for a patient, does not provide validated dosing advice, and does not include tablet photographs. Check the current pack and consult a qualified clinician or pharmacist.</div>
+ </div>
 </section>
 
 <section class="page" id="health">
@@ -256,6 +265,7 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 </div>
 
 <script src="offline-ai.js?v=10"></script>
+<script src="catalogue-loader.js?v=1"></script>
 <script>
 /* MEDICAL MITHRA OFFLINE AI */
 const API_URL="https://medical-mithra-ai.saichaithanyaec029.workers.dev/";
@@ -270,6 +280,8 @@ let conversationLanguage="te-IN";
 let lastReply="";
 let authorizedMedicine=null;
 let pendingMedicineImage="";
+let medicineCatalogueDB=null;
+let catalogueLoadPromise=null;
 
 function showPage(name){
  if(voiceActive)stopVoice();
@@ -491,6 +503,43 @@ function renderPatients(){
  list.innerHTML=patients.map((p,i)=>`<div class="record"><strong>${i+1}. ${safeText(p.name)}</strong><br><span class="muted">Age: ${p.age} · Language: ${safeText(p.lang)}</span></div>`).join("");
 }
  
+async function ensureCatalogueLoaded(){
+ if(medicineCatalogueDB)return medicineCatalogueDB;
+ if(!catalogueLoadPromise){
+  catalogueLoadPromise=window.MedicalMithraCatalogue.load("./medicine-catalogue.json.gz")
+   .then(db=>{medicineCatalogueDB=db;const status=document.getElementById("catalogueStatus");if(status)status.textContent="Medicine catalogue loaded and ready to search.";return db;})
+   .catch(err=>{catalogueLoadPromise=null;const status=document.getElementById("catalogueStatus");if(status)status.textContent="Catalogue could not load: "+(err&&err.message?err.message:"unknown error")+". Check that both catalogue files are in the site root.";throw err;});
+ }
+ return catalogueLoadPromise;
+}
+async function searchCatalogue(){
+ const query=document.getElementById("catalogueQuery").value.trim();
+ const status=document.getElementById("catalogueStatus");
+ const box=document.getElementById("catalogueResults");
+ if(!query){status.textContent="Enter a brand or generic medicine name first.";box.innerHTML="";return;}
+ status.textContent="Searching local catalogue…";box.innerHTML="";
+ try{
+  const db=await ensureCatalogueLoaded();
+  const results=window.MedicalMithraCatalogue.search(db,query,20);
+  if(!results.length){status.textContent="No matching medicine names found. Try a shorter generic or brand name.";return;}
+  status.textContent="Found "+results.length+" reference record(s).";
+  box.innerHTML=results.map(m=>{
+   let out='<div class="record" style="margin-top:10px"><strong>'+safeText(m.brandName||m.genericName||"Medicine record")+'</strong>';
+   if(m.genericName&&m.brandName)out+='<p><strong>Generic:</strong> '+safeText(m.genericName)+'</p>';
+   if(m.doseForm)out+='<p><strong>Form:</strong> '+safeText(m.doseForm)+'</p>';
+   if(m.route)out+='<p><strong>Route:</strong> '+safeText(m.route)+'</p>';
+   if(m.supplier)out+='<p><strong>Supplier:</strong> '+safeText(m.supplier)+'</p>';
+   if(m.therapeuticRole)out+='<p><strong>Therapeutic role (catalogue):</strong> '+safeText(m.therapeuticRole)+'</p>';
+   if(m.indication)out+='<p><strong>Listed indication:</strong> '+safeText(m.indication)+'</p>';
+   if(m.licenseStatus)out+='<p><strong>Catalogue licence status:</strong> '+safeText(m.licenseStatus)+'</p>';
+   if(m.contraindication)out+='<p><strong>Catalogue caution field:</strong> '+safeText(m.contraindication)+'</p>';
+   if(m.interactions)out+='<p><strong>Catalogue interaction field:</strong> '+safeText(m.interactions)+'</p>';
+   out+='<p class="muted">Reference entry only · not a prescription · no patient-specific dose inferred.</p></div>';
+   return out;
+  }).join("");
+ }catch(err){box.innerHTML="";}
+}
+
 function previewMedicineImage(event){
  const file=event.target.files&&event.target.files[0];
  if(!file)return;
