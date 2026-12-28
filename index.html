@@ -110,7 +110,7 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
   <button data-page="doctor">⚕ Doctor Dashboard</button>
   <button data-page="dispenser">▣ Smart Dispenser</button>
  </nav>
- <div class="side-bottom"><small>PROJECT STATUS</small><strong>Medical Mithra Prototype</strong><span class="online">● AI connection configured</span></div>
+ <div class="side-bottom"><small>PROJECT STATUS</small><strong>Medical Mithra Prototype</strong><span class="online">● Offline AI ready</span></div>
 </aside>
 
 <main class="main">
@@ -128,7 +128,7 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
  </div></div>
  <div class="stats">
   <div class="stat"><div class="stat-top"><small>Registered patients</small><div class="stat-icon">♙</div></div><h3 id="patientCount">0</h3><span class="sub">This browser session</span></div>
-  <div class="stat"><div class="stat-top"><small>AI assistant</small><div class="stat-icon">◉</div></div><h3 id="aiDashboardStatus">Ready</h3><span class="sub">Cloud AI connection</span></div>
+  <div class="stat"><div class="stat-top"><small>AI assistant</small><div class="stat-icon">◉</div></div><h3 id="aiDashboardStatus">Ready</h3><span class="sub">Offline AI prototype</span></div>
   <div class="stat"><div class="stat-top"><small>Prescription scanner</small><div class="stat-icon">▧</div></div><h3>Preview</h3><span class="sub">Image preview available</span></div>
   <div class="stat"><div class="stat-top"><small>Machine connection</small><div class="stat-icon">▣</div></div><h3>Pending</h3><span class="sub">ESP32 integration required</span></div>
  </div>
@@ -162,7 +162,7 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
      <option value="te-IN">Telugu</option><option value="en-IN">English</option>
     </select>
    </div>
-   <div class="record"><strong>AI connection</strong><p class="muted" id="connectionStatus">Cloudflare Worker configured</p></div>
+   <div class="record"><strong>AI connection</strong><p class="muted" id="connectionStatus">Offline AI loaded in this browser</p></div>
    <div class="notice">The AI provides general information only. It cannot diagnose conditions or prescribe medicines. For emergencies in India, call 112 or seek immediate medical help.</div>
   </div>
  </div>
@@ -232,8 +232,9 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 </main>
 </div>
 
+<script src="offline-ai.js"></script>
 <script>
-/* MEDICAL MITHRA AI CONNECTION */
+/* MEDICAL MITHRA OFFLINE AI */
 const API_URL="https://medical-mithra-ai.saichaithanyaec029.workers.dev/";
 
 const pages=["dashboard","voice","patients","scanner","health","doctor","dispenser"];
@@ -274,50 +275,27 @@ function addChatMessage(text,role){
  box.scrollTop=box.scrollHeight;
 }
 function clearConversation(){
- messages=[];
+ messages=[]; if(window.MedicalMithraAI)MedicalMithraAI.reset();
  document.getElementById("chatbox").innerHTML='<div class="empty">Your conversation will appear here.</div>';
 }
 
 async function askAI(userText){
  if(busy)return;
- userText=String(userText||"").trim();
- if(!userText)return;
- busy=true;
- document.getElementById("sendButton").disabled=true;
- setStatus("Medical Mithra is thinking...");
- setAIStatus("Thinking...");
- messages.push({role:"user",text:userText});
- addChatMessage(userText,"user");
-
+ userText=String(userText||"").trim();if(!userText)return;
+ busy=true;document.getElementById("sendButton").disabled=true;
+ setStatus("Medical Mithra is thinking...");setAIStatus("Offline AI");
+ messages.push({role:"user",text:userText});addChatMessage(userText,"user");
  try{
-  const response=await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({messages:messages.slice(-6)})
-  });
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||data.message||("Server error "+response.status));
-  if(!data.reply)throw new Error("The AI returned an empty response.");
-
-  const reply=String(data.reply).trim();
-  messages.push({role:"model",text:reply});
-  lastReply=reply;
-  addChatMessage(reply,"model");
-  setAIStatus("Online");
-  setStatus(voiceActive?"AI replied. Listening again...":"AI reply received.");
-
+  const result=window.MedicalMithraAI.respond(userText,conversationLanguage==="en-IN"?"en":"te");
+  const reply=String(result.reply||"దయచేసి మీ సమస్యను వివరించండి.");
+  messages.push({role:"model",text:reply});lastReply=reply;addChatMessage(reply,"model");
+  setAIStatus("Offline • Prototype");setStatus(voiceActive?"AI replied. Listening again...":"Offline reply received.");
   if(voiceActive)await speak(reply);
  }catch(error){
-  console.error("Medical Mithra AI error:",error);
-  addChatMessage("I couldn't connect just now. Please check your internet connection and try again. ("+error.message+")","model");
-  setStatus("Connection problem. Please try again.");
-  setAIStatus("Connection error");
-  if(messages.length&&messages[messages.length-1].role==="user")messages.pop();
- }finally{
-  busy=false;
-  document.getElementById("sendButton").disabled=false;
-  if(voiceActive&&!recognition)startListening();
- }
+  console.error("Offline AI error:",error);
+  addChatMessage("క్షమించండి, ఇప్పుడు సమాధానం ఇవ్వలేకపోతున్నాను. మళ్లీ ప్రయత్నించండి.","model");
+  setStatus("Offline AI issue. Please try again.");setAIStatus("Offline AI error");
+ }finally{busy=false;document.getElementById("sendButton").disabled=false;if(voiceActive&&!recognition)startListening();}
 }
 
 function sendTypedMessage(){
