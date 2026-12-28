@@ -7,7 +7,7 @@ const urgent=[
 ];
 const topics=[
 {id:"fever",re:/జ్వరం|fever|temperature/i,te:"జ్వరం ఎప్పటి నుంచి ఉంది? ఉష్ణోగ్రత కొలిచారా?",en:"How long have you had the fever? Have you measured your temperature?"},
-{id:"headache",re:/తలనొప్పి|తల నొప్పి|headache/i,te:"తలనొప్పి ఎప్పటి నుంచి ఉంది? ఒక్కసారిగా చాలా తీవ్రంగా మొదలైందా?",en:"How long have you had the headache? Did it start suddenly and severely?"},
+{id:"headache",re:/తలనొప్పి|తల నొప్పి|తల చాలా నొప్పి|తల నొప్పిగా|తల పగిలిపోతున్నట్టు|తల పగిలినట్టు|తల బరువుగా|నా తల|headache|my head hurts|head hurts/i,te:"తలనొప్పి ఎప్పటి నుంచి ఉంది? ఒక్కసారిగా చాలా తీవ్రంగా మొదలైందా?",en:"How long have you had the headache? Did it start suddenly and severely?"},
 {id:"cold",re:/జలుబు|ముక్కు కార|ముక్కు దిబ్బడ|runny nose|blocked nose|cold/i,te:"జలుబు ఎప్పటి నుంచి ఉంది? జ్వరం లేదా శ్వాస ఇబ్బంది కూడా ఉందా?",en:"How long have you had these cold symptoms? Do you also have fever or breathing difficulty?"},
 {id:"cough",re:/దగ్గు|cough/i,te:"దగ్గు ఎప్పటి నుంచి ఉంది? రక్తం వస్తుందా లేదా శ్వాస ఇబ్బంది ఉందా?",en:"How long have you had the cough? Is there blood, or any difficulty breathing?"},
 {id:"stomach",re:/కడుపు నొప్పి|కడుపులో నొప్పి|stomach pain|abdominal pain|కడుపులో మంట|acidity|గుండెల్లో మంట/i,te:"నొప్పి ఎక్కడ ఉంది? ఎంత తీవ్రంగా ఉంది? వాంతులు ఉన్నాయా?",en:"Where is the pain, how severe is it, and are you vomiting?"},
