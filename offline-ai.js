@@ -181,7 +181,7 @@
     if (state.pending === "age" && state.details.age === null) {
       return result(en ? "Please tell me your age in years, for example: 20 years." : "దయచేసి మీ వయస్సును సంవత్సరాల్లో చెప్పండి. ఉదాహరణ: 20 సంవత్సరాలు.", false);
     }
-    if (state.pending === "onset" && state.details.onset === "sudden" && state.topic === "headache") {
+    if (state.details.onset === "sudden" && state.topic === "headache") {
       state.urgency = "emergency";
       state.completed = true;
       const msg = en ? "A sudden severe headache can be an emergency warning sign. Seek emergency medical assessment now. Do not wait for this chat to finish." : "ఒక్కసారిగా వచ్చిన తీవ్రమైన తలనొప్పి అత్యవసర ప్రమాద సూచన కావచ్చు. ఇప్పుడే అత్యవసర వైద్య పరీక్ష చేయించుకోండి. ఈ చాట్ పూర్తయ్యే వరకు వేచి ఉండవద్దు.";
