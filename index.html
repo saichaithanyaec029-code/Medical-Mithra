@@ -573,6 +573,22 @@ async function renderAutomaticMedicineInfo(result){
  if(!box)return;
  box.innerHTML='<p class="muted">Assessment complete. Checking clinician-approved information…</p>';
  if(!authorizedMedicine){
+  if(result&&result.topic==="fever"){
+   box.innerHTML='<p class="muted">Fever detected. Looking up the general fever-relief medicine reference…</p>';
+   try{
+    const db=await ensureCatalogueLoaded();
+    const matches=window.MedicalMithraCatalogue.search(db,"paracetamol",8);
+    const generic=matches.filter(x=>x.genericName&&/paracetamol/i.test(x.genericName));
+    if(generic.length){
+     box.innerHTML='<div class="record"><span class="pill">FEVER · AUTOMATIC REFERENCE</span><h3>Paracetamol</h3><p><strong>Why it is used:</strong> It can reduce fever and relieve discomfort. It does not treat the underlying cause of the fever.</p><p><strong>Catalogue matches:</strong></p>'+generic.slice(0,5).map(x=>'<p><strong>'+safeText(x.brandName||x.genericName)+'</strong>'+(x.brandName&&x.genericName?'<br>Generic: '+safeText(x.genericName):'')+(x.doseForm?'<br>Form: '+safeText(x.doseForm):'')+(x.route?'<br>Route: '+safeText(x.route):'')+(x.supplier?'<br>Supplier: '+safeText(x.supplier):'')+'</p>').join("")+'<p class="muted">These are catalogue reference entries, not a recommendation for this patient. No dose or schedule is provided.</p></div><div class="notice">Before any use, a clinician/pharmacist must check age, weight, liver problems, allergies, other medicines and whether another cold/fever product already contains paracetamol. Do not give an adult dose to a child. Seek urgent care for breathing difficulty, confusion, unusual drowsiness, stiff neck, rash with severe illness, dehydration or worsening symptoms.</div>';
+    }else{
+     box.innerHTML='<div class="record"><span class="pill">FEVER · AUTOMATIC REFERENCE</span><h3>Paracetamol</h3><p>Paracetamol is commonly used to reduce fever and discomfort, but the local catalogue did not return a matching record. This is general education only, not a patient-specific recommendation.</p><p class="muted">No dose or tablet brand is being suggested. Ask a qualified clinician or pharmacist to verify suitability.</p></div>';
+    }
+   }catch(e){
+    box.innerHTML='<div class="record"><h3>Fever medicine information</h3><p>Paracetamol is commonly used to reduce fever and discomfort, but the local catalogue could not be loaded. It does not treat the cause of fever.</p><p class="muted">No dose or brand is suggested. Ask a qualified clinician or pharmacist to check suitability.</p></div>';
+   }
+   return;
+  }
   box.innerHTML='<div class="record"><span class="pill">AUTOMATIC REVIEW COMPLETE</span><h3>No medicine selected</h3><p>The India catalogue is a medicine-name reference, not a clinically validated symptom-to-medicine decision system. It cannot safely decide which tablet is suitable for this patient.</p><p><strong>Next step:</strong> A qualified doctor or pharmacist must review the assessment and select any treatment.</p><p class="muted">No tablet name, photograph, dose or usage instruction has been invented. Nothing will be dispensed from this result.</p></div>';
   return;
  }
