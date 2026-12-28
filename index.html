@@ -175,6 +175,10 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
   </div>
   <p class="muted">You can type a message or use the microphone.</p>
  </div>
+ <div class="panel" id="medicineResult" style="margin-top:16px;display:none">
+  <h3>Doctor-approved medicine</h3>
+  <div id="approvedMedicineCard"></div>
+ </div>
 </section>
 
 <section class="page" id="patients">
@@ -216,7 +220,20 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 <section class="page" id="doctor">
  <div class="panel"><h3>Doctor dashboard</h3><p class="muted">Preview of the planned doctor–patient workflow.</p>
   <div class="record"><strong>Patient queue</strong><p class="muted">Demo patient records appear in the Patient Registration module.</p></div>
-  <div class="record"><strong>Consultation</strong><p class="muted">Planned: a qualified doctor reviews patient details and authorizes any required medicine.</p></div>
+  <div class="record"><strong>Consultation</strong><p class="muted">Review the patient's conversation and authorize a medicine only when clinically appropriate.</p></div>
+  <div class="record">
+   <h3>Authorize medicine for current demo session</h3>
+   <p class="muted">This is a local prototype form, not a real doctor login or prescription service.</p>
+   <div class="field"><label>MEDICINE / BRAND NAME</label><input id="medName" placeholder="Enter verified medicine name"></div>
+   <div class="field"><label>GENERIC COMPOSITION</label><input id="medComposition" placeholder="Active ingredient(s)"></div>
+   <div class="field"><label>STRENGTH / FORM</label><input id="medStrength" placeholder="e.g. 500 mg tablet"></div>
+   <div class="field"><label>MANUFACTURER</label><input id="medManufacturer" placeholder="Manufacturer name"></div>
+   <div class="field"><label>DOCTOR'S INSTRUCTIONS</label><textarea id="medInstructions" placeholder="Enter the exact approved instructions"></textarea></div>
+   <div class="field"><label>VERIFIED MEDICINE PACK IMAGE</label><input id="medImage" type="file" accept="image/*" onchange="previewMedicineImage(event)"><img id="medImagePreview" class="preview" alt="Medicine pack preview"></div>
+   <button class="btn" onclick="authorizeMedicine()">Approve and show to patient</button>
+   <p class="muted" id="medicineApprovalStatus">No medicine has been authorized.</p>
+  </div>
+  <div class="notice">The AI never chooses a medicine from symptoms. Only a qualified clinician can enter and approve the medicine. This demo does not verify the clinician, prescription or product.</div>
   <div class="notice">Live doctor accounts, cloud records and consultations are not connected yet.</div>
  </div>
 </section>
@@ -245,6 +262,8 @@ let voiceActive=false;
 let recognition=null;
 let conversationLanguage="te-IN";
 let lastReply="";
+let authorizedMedicine=null;
+let pendingMedicineImage="";
 
 function showPage(name){
  if(voiceActive)stopVoice();
@@ -288,6 +307,7 @@ async function askAI(userText){
  try{
   const result=window.MedicalMithraAI.respond(userText,conversationLanguage==="en-IN"?"en":"te");
   const reply=String(result.reply||"దయచేసి మీ సమస్యను వివరించండి.");
+  if(result.completed){document.getElementById("medicineResult").style.display="block";renderApprovedMedicine();}
   messages.push({role:"model",text:reply});lastReply=reply;addChatMessage(reply,"model");
   setAIStatus("Offline • Prototype");setStatus(voiceActive?"AI replied. Listening again...":"Offline reply received.");
   if(voiceActive)await speak(reply);
@@ -438,6 +458,45 @@ function renderPatients(){
  list.className="";
  list.innerHTML=patients.map((p,i)=>`<div class="record"><strong>${i+1}. ${safeText(p.name)}</strong><br><span class="muted">Age: ${p.age} · Language: ${safeText(p.lang)}</span></div>`).join("");
 }
+ 
+function previewMedicineImage(event){
+ const file=event.target.files&&event.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){alert("Please choose an image file.");return}
+ if(file.size>3*1024*1024){alert("Please choose an image smaller than 3 MB.");event.target.value="";return}
+ const reader=new FileReader();
+ reader.onload=()=>{pendingMedicineImage=String(reader.result||"");const img=document.getElementById("medImagePreview");img.src=pendingMedicineImage;img.style.display="block";};
+ reader.readAsDataURL(file);
+}
+function authorizeMedicine(){
+ const medicine={
+  name:document.getElementById("medName").value.trim(),
+  composition:document.getElementById("medComposition").value.trim(),
+  strength:document.getElementById("medStrength").value.trim(),
+  manufacturer:document.getElementById("medManufacturer").value.trim(),
+  instructions:document.getElementById("medInstructions").value.trim(),
+  image:pendingMedicineImage
+ };
+ if(!medicine.name||!medicine.composition||!medicine.strength||!medicine.instructions){
+  document.getElementById("medicineApprovalStatus").textContent="Enter medicine name, composition, strength and clinician-approved instructions.";
+  return;
+ }
+ authorizedMedicine=medicine;
+ document.getElementById("medicineApprovalStatus").textContent="Approved for display in this browser session. This is not a verified prescription.";
+ renderApprovedMedicine();
+ document.getElementById("medicineResult").style.display="block";
+}
+function renderApprovedMedicine(){
+ const box=document.getElementById("approvedMedicineCard");
+ if(!box)return;
+ if(!authorizedMedicine){box.innerHTML='<p class="muted">Patient conversation is complete. Waiting for a qualified doctor to approve a medicine. No tablet has been selected by AI.</p>';return;}
+ const m=authorizedMedicine;
+ box.innerHTML='<div class="record" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">'+
+ (m.image?'<img src="'+m.image+'" alt="Doctor supplied medicine pack" style="width:130px;max-height:170px;object-fit:contain;border-radius:12px">':'<div style="width:130px;min-height:120px;display:grid;place-items:center;background:#eef4f5;border-radius:12px;font-size:42px">💊</div>')+
+ '<div style="flex:1;min-width:180px"><span class="pill">DOCTOR-APPROVED DEMO ENTRY</span><h3>'+safeText(m.name)+'</h3><p><strong>Composition:</strong> '+safeText(m.composition)+'</p><p><strong>Strength:</strong> '+safeText(m.strength)+'</p><p><strong>Manufacturer:</strong> '+safeText(m.manufacturer||"Not entered")+'</p><p><strong>Doctor instructions:</strong> '+safeText(m.instructions)+'</p></div></div>'+
+ '<p class="muted">Image supplied by the clinician. Confirm the physical pack and prescription before any real-world use. This demo does not dispense medicine.</p>';
+}
+
 function previewImage(event){
  const file=event.target.files&&event.target.files[0];
  if(!file)return;
