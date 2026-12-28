@@ -175,8 +175,14 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
   </div>
   <p class="muted">You can type a message or use the microphone.</p>
  </div>
+ <div class="panel" id="assessmentResult" style="margin-top:16px;display:none">
+  <h3>AI Symptom Assessment</h3>
+  <p class="muted">A structured summary of the patient's answers and safety warnings. This is not a diagnosis.</p>
+  <div id="assessmentSummary" class="record" style="white-space:pre-wrap"></div>
+  <div id="assessmentNotice" class="notice">A qualified healthcare professional must review the assessment before treatment.</div>
+ </div>
  <div class="panel" id="medicineResult" style="margin-top:16px;display:none">
-  <h3>Doctor-approved medicine</h3>
+  <h3>Clinician-verified medicine information</h3>
   <div id="approvedMedicineCard"></div>
  </div>
 </section>
@@ -233,7 +239,7 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
    <button class="btn" onclick="authorizeMedicine()">Approve and show to patient</button>
    <p class="muted" id="medicineApprovalStatus">No medicine has been authorized.</p>
   </div>
-  <div class="notice">The AI never chooses a medicine from symptoms. Only a qualified clinician can enter and approve the medicine. This demo does not verify the clinician, prescription or product.</div>
+  <div class="notice">This prototype can summarize symptoms but does not autonomously prescribe. The clinician-entered medicine, instructions and image are demonstration data and are not independently verified.</div>
   <div class="notice">Live doctor accounts, cloud records and consultations are not connected yet.</div>
  </div>
 </section>
@@ -249,7 +255,7 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
 </main>
 </div>
 
-<script src="offline-ai.js?v=9"></script>
+<script src="offline-ai.js?v=10"></script>
 <script>
 /* MEDICAL MITHRA OFFLINE AI */
 const API_URL="https://medical-mithra-ai.saichaithanyaec029.workers.dev/";
@@ -298,6 +304,31 @@ function clearConversation(){
  document.getElementById("chatbox").innerHTML='<div class="empty">Your conversation will appear here.</div>';
 }
 
+function renderAssessment(result){
+ const panel=document.getElementById("assessmentResult");
+ const summary=document.getElementById("assessmentSummary");
+ const notice=document.getElementById("assessmentNotice");
+ if(!panel||!summary||!notice)return;
+ if(result&&result.urgent){
+  panel.style.display="block";
+  summary.textContent=result.reply||"Urgent warning detected.";
+  notice.textContent="Emergency warning: call 112 or seek immediate emergency medical care. Do not wait for medicine suggestions from this prototype.";
+  notice.style.background="#fff0ee";
+  notice.style.color="#9b2f25";
+  return;
+ }
+ if(!result||!result.assessment){
+  if(!result||!result.topic)return;
+  panel.style.display="none";
+  return;
+ }
+ panel.style.display="block";
+ summary.textContent=result.assessment.summary||"Assessment completed.";
+ notice.textContent=result.assessment.note||"This prototype does not prescribe medicines. A qualified clinician must review treatment.";
+ notice.style.background="#fff7e8";
+ notice.style.color="#85622c";
+}
+
 async function askAI(userText){
  if(busy)return;
  userText=String(userText||"").trim();if(!userText)return;
@@ -307,6 +338,7 @@ async function askAI(userText){
  try{
   const result=window.MedicalMithraAI.respond(userText,conversationLanguage==="en-IN"?"en":"te");
   const reply=String(result.reply||"దయచేసి మీ సమస్యను వివరించండి.");
+  renderAssessment(result);
   if(result.completed){document.getElementById("medicineResult").style.display="block";renderApprovedMedicine();}
   messages.push({role:"model",text:reply});lastReply=reply;addChatMessage(reply,"model");
   setAIStatus("Offline • Prototype");setStatus(voiceActive?"AI replied. Listening again...":"Offline reply received.");
@@ -489,7 +521,7 @@ function authorizeMedicine(){
 function renderApprovedMedicine(){
  const box=document.getElementById("approvedMedicineCard");
  if(!box)return;
- if(!authorizedMedicine){box.innerHTML='<p class="muted">Patient conversation is complete. Waiting for a qualified doctor to approve a medicine. No tablet has been selected by AI.</p>';return;}
+ if(!authorizedMedicine){box.innerHTML='<p class="muted">The symptom assessment is complete. This prototype does not prescribe or select a tablet. A qualified clinician must verify the medicine and instructions before use.</p>';return;}
  const m=authorizedMedicine;
  box.innerHTML='<div class="record" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">'+
  (m.image?'<img src="'+m.image+'" alt="Doctor supplied medicine pack" style="width:130px;max-height:170px;object-fit:contain;border-radius:12px">':'<div style="width:130px;min-height:120px;display:grid;place-items:center;background:#eef4f5;border-radius:12px;font-size:42px">💊</div>')+
