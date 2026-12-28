@@ -1,89 +1,58 @@
-/* Medical Mithra Offline Conversation Engine v4
-   Deterministic bilingual prototype. Not a diagnostic or prescribing model. */
-(function () {
+/* Medical Mithra Offline Conversation Engine v5. Rule-based intake prototype; not diagnostic or prescribing AI. */
+(function(){
 "use strict";
-
-const urgentRules = [
-  { re: /chest pain|chest tight|గుండె నొప్పి|ఛాతి నొప్పి|శ్వాస తీసుకోలేను|ఊపిరి ఆడటం లేదు|can't breathe|cannot breathe|severe breathing/i,
-    te: "ఇది అత్యవసర పరిస్థితి కావచ్చు. వెంటనే 112కు కాల్ చేయండి లేదా సమీప అత్యవసర విభాగానికి వెళ్లండి. మీరే వాహనం నడపకండి.",
-    en: "This may be an emergency. Call 112 or go to the nearest emergency department now. Do not drive yourself." },
-  { re: /unconscious|స్పృహ తప్ప|మూర్ఛ|seizure|fits|heavy bleeding|రక్తస్రావం ఆగడం లేదు|stroke|ముఖం వంకర|మాట తడబడ|sudden weakness one side/i,
-    te: "ఇది అత్యవసర పరిస్థితి కావచ్చు. వెంటనే 112కు కాల్ చేసి అత్యవసర వైద్య సహాయం పొందండి.",
-    en: "This may be an emergency. Call 112 and seek emergency medical help immediately." },
-  { re: /worst headache|sudden severe headache|జీవితంలో ఎప్పుడూ లేనంత తలనొప్పి|ఒక్కసారిగా.*తీవ్ర.*తలనొప్పి|తల ఒక్కసారిగా పగిలినట్టు/i,
-    te: "ఒక్కసారిగా వచ్చిన తీవ్రమైన తలనొప్పి ప్రమాద సూచన కావచ్చు. ఆలస్యం చేయకుండా అత్యవసర వైద్య పరీక్ష చేయించుకోండి; అవసరమైతే 112కు కాల్ చేయండి.",
-    en: "A sudden, extremely severe headache can be a warning sign. Seek emergency medical assessment now; call 112 if needed." }
+const urgent=[
+{re:/chest pain|chest tight|గుండె నొప్పి|ఛాతి నొప్పి|శ్వాస తీసుకోలేను|ఊపిరి ఆడటం లేదు|can't breathe|cannot breathe|severe breathing|unconscious|స్పృహ తప్ప|మూర్ఛ|seizure|fits|heavy bleeding|రక్తస్రావం ఆగడం లేదు|stroke|ముఖం వంకర|మాట తడబడ/i,te:"ఇది అత్యవసర పరిస్థితి కావచ్చు. వెంటనే 112కు కాల్ చేయండి లేదా సమీప అత్యవసర విభాగానికి వెళ్లండి.",en:"This may be an emergency. Call 112 or go to the nearest emergency department now."},
+{re:/worst headache|sudden severe headache|జీవితంలో ఎప్పుడూ లేనంత తలనొప్పి|ఒక్కసారిగా.*తీవ్ర.*తలనొప్పి|తల ఒక్కసారిగా పగిలినట్టు/i,te:"ఒక్కసారిగా వచ్చిన తీవ్రమైన తలనొప్పి ప్రమాద సూచన కావచ్చు. వెంటనే అత్యవసర వైద్య పరీక్ష చేయించుకోండి; అవసరమైతే 112కు కాల్ చేయండి.",en:"A sudden, extremely severe headache can be a warning sign. Seek emergency medical assessment now; call 112 if needed."}
 ];
-
-const topics = [
- { id:"headache", re:/తలనొప్పి|తల నొప్పి|తల నొప్పిగా|తల చాలా నొప్పి|తల పగిలిపోతున్నట్టు|తల పగిలినట్టు|తల బరువుగా|నా తల.*(నొప్పి|పగిలి|బరువు)|తల.*నొప్పి|headache|my head hurts|head hurts|pain in my head/i,
-   te:"తలనొప్పి ఎప్పటి నుంచి ఉంది? ఒక్కసారిగా చాలా తీవ్రంగా మొదలైందా?", en:"How long have you had the headache? Did it start suddenly and severely?" },
- { id:"fever", re:/జ్వరం|ఒళ్ళు వేడిగా|శరీరం వేడిగా|fever|high temperature/i, te:"జ్వరం ఎప్పటి నుంచి ఉంది? ఉష్ణోగ్రత కొలిచారా?", en:"How long have you had the fever? Have you measured your temperature?" },
- { id:"cold", re:/జలుబు|ముక్కు కార|ముక్కు దిబ్బడ|తుమ్ములు|runny nose|blocked nose|common cold/i, te:"జలుబు ఎప్పటి నుంచి ఉంది? జ్వరం లేదా శ్వాస ఇబ్బంది కూడా ఉందా?", en:"How long have you had these cold symptoms? Do you also have fever or breathing difficulty?" },
- { id:"cough", re:/దగ్గు|దగ్గుతున్న|cough|coughing/i, te:"దగ్గు ఎప్పటి నుంచి ఉంది? రక్తం వస్తుందా లేదా శ్వాస ఇబ్బంది ఉందా?", en:"How long have you had the cough? Is there blood, or any difficulty breathing?" },
- { id:"stomach", re:/కడుపు నొప్పి|కడుపులో నొప్పి|పొట్ట నొప్పి|పొట్టలో నొప్పి|కడుపులో మంట|గుండెల్లో మంట|stomach pain|abdominal pain|belly ache|acidity|heartburn/i, te:"నొప్పి ఎక్కడ ఉంది? ఎంత తీవ్రంగా ఉంది? వాంతులు ఉన్నాయా?", en:"Where is the pain, how severe is it, and are you vomiting?" },
- { id:"vomit", re:/వాంతి|వాంతులు|వాంతి వస్త|వికారం|vomit|vomiting|nausea/i, te:"ఎన్ని సార్లు వాంతులు అయ్యాయి? నీళ్లు తాగి ఉంచుకోగలుగుతున్నారా?", en:"How many times have you vomited? Can you keep fluids down?" },
- { id:"diarrhea", re:/విరేచనాలు|లూజ్ మోషన్స్|loose motions|diarrhea|diarrhoea/i, te:"ఈ రోజు ఎన్ని సార్లు విరేచనాలు అయ్యాయి? మలంలో రక్తం ఉందా?", en:"How many episodes have you had today? Is there blood in the stool?" }
+const topics=[
+{id:"headache",re:/తలనొప్పి|తల నొప్పి|తల నొప్పిగా|తల చాలా నొప్పి|తల పగిలిపోతున్నట్టు|తల పగిలినట్టు|తల బరువుగా|నా తల.*(నొప్పి|పగిలి|బరువు)|తల.*నొప్పి|headache|my head hurts|head hurts|pain in my head/i,te:"తలనొప్పి ఎప్పటి నుంచి ఉంది? ఒక్కసారిగా చాలా తీవ్రంగా మొదలైందా?",en:"How long have you had the headache? Did it start suddenly and severely?"},
+{id:"fever",re:/జ్వరం|ఒళ్ళు వేడిగా|శరీరం వేడిగా|fever|high temperature/i,te:"జ్వరం ఎప్పటి నుంచి ఉంది? ఉష్ణోగ్రత కొలిచారా?",en:"How long have you had the fever? Have you measured your temperature?"},
+{id:"cold",re:/జలుబు|ముక్కు కార|ముక్కు దిబ్బడ|తుమ్ములు|runny nose|blocked nose|common cold/i,te:"జలుబు ఎప్పటి నుంచి ఉంది? జ్వరం లేదా శ్వాస ఇబ్బంది కూడా ఉందా?",en:"How long have you had these cold symptoms? Do you also have fever or breathing difficulty?"},
+{id:"cough",re:/దగ్గు|దగ్గుతున్న|cough|coughing/i,te:"దగ్గు ఎప్పటి నుంచి ఉంది? రక్తం వస్తుందా లేదా శ్వాస ఇబ్బంది ఉందా?",en:"How long have you had the cough? Is there blood, or any difficulty breathing?"},
+{id:"stomach",re:/కడుపు నొప్పి|కడుపులో నొప్పి|పొట్ట నొప్పి|పొట్టలో నొప్పి|కడుపులో మంట|గుండెల్లో మంట|stomach pain|abdominal pain|belly ache|acidity|heartburn/i,te:"నొప్పి ఎక్కడ ఉంది? ఎంత తీవ్రంగా ఉంది? వాంతులు ఉన్నాయా?",en:"Where is the pain, how severe is it, and are you vomiting?"},
+{id:"vomit",re:/వాంతి|వాంతులు|వాంతి వస్త|వికారం|vomit|vomiting|nausea/i,te:"ఎన్ని సార్లు వాంతులు అయ్యాయి? నీళ్లు తాగి ఉంచుకోగలుగుతున్నారా?",en:"How many times have you vomited? Can you keep fluids down?"},
+{id:"diarrhea",re:/విరేచనాలు|లూజ్ మోషన్స్|loose motions|diarrhea|diarrhoea/i,te:"ఈ రోజు ఎన్ని సార్లు విరేచనాలు అయ్యాయి? మలంలో రక్తం ఉందా?",en:"How many episodes have you had today? Is there blood in the stool?"}
 ];
-
-const blank = () => ({ language:"te", topic:null, details:{ age:null, duration:null, otherSymptoms:null, conditions:null, allergies:null }, asked:{} });
-let state = blank();
-const test = (s,re) => re.test(s);
-const noneRe = /లేవు|లేదు|ఏమీ లేదు|ఏమీ లేవు|సమస్య లేదు|అలర్జీ లేదు|అలర్జీలు లేవు|no symptoms|no allergies|no known allergies|none|nothing/i;
-
-function extract(s) {
- const d=state.details;
- let m=s.match(/(?:నా\s*)?(?:వయస్సు|వయసు)\s*(\d{1,3})|\b(?:i am|i'm|age is|aged)\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:years? old|yrs? old|years? of age)\b/i);
- if(m){ const n=Number(m[1]||m[2]||m[3]); if(n>0&&n<120)d.age=n; }
- m=s.match(/\b\d+\s*(?:minutes?|mins?|hours?|hrs?|days?|weeks?|months?)\b/i) ||
-   s.match(/\d+\s*(?:నిమిషాలు|నిమిషాల|గంటలు|గంటల|రోజులు|రోజుల|వారాలు|వారాల|నెలలు|నెలల)/);
- if(m)d.duration=m[0];
- else if(test(s,/ఒక గంట|గంట క్రితం|గంట నుంచి|గంటల నుంచి|రెండు గంట|మూడు గంట|నాలుగు గంట|ఐదు గంట|ఆరు గంట|ఏడు గంట|ఎనిమిది గంట|తొమ్మిది గంట|పది గంట|కొన్ని గంట|ఈ ఉదయం నుంచి|నిన్నటి నుంచి|one hour|an hour|two hours|three hours|since morning|since yesterday/i))d.duration=s;
-
- if(test(s,/నీరసం|దద్దుర్లు|తల తిరగ|బలహీనత|వాంతి|జ్వరం|నొప్పి|weakness|rash|dizz|vomit|fever|pain elsewhere/i)){
-   d.otherSymptoms = noneRe.test(s) ? "none" : s;
- } else if(noneRe.test(s) && !test(s,/అలర్జీ|allerg|షుగర్|మధుమేహం|బీపీ|దీర్ఘకాలిక|diabetes|asthma|chronic|blood pressure/i)) {
-   d.otherSymptoms="none";
- }
- if(test(s,/అలర్జీ|allerg/i) || noneRe.test(s)) d.allergies=noneRe.test(s)?"none":s;
- if(test(s,/దీర్ఘకాలిక|షుగర్|మధుమేహం|బీపీ|ఆస్తమా|గుండె సమస్య|diabetes|asthma|chronic|blood pressure|heart condition/i) || noneRe.test(s))
-   d.conditions=noneRe.test(s)?"none":s;
+const blank=()=>({language:"te",topic:null,pending:null,details:{age:null,duration:null,otherSymptoms:null,conditions:null,allergies:null}});
+let state=blank();
+const isNone=s=>/లేవు|లేదు|ఏమీ లేదు|ఏమీ లేవు|ఏమి లేదు|ఏమి లేవు|సమస్య లేదు|no symptoms|no allergies|no known allergies|no medical conditions|none|nothing/i.test(s);
+function extractAge(s){let m=s.match(/(?:నా\s*)?(?:వయస్సు|వయసు)\s*(\d{1,3})|\b(?:i am|i'm|age is|aged)\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:years? old|yrs? old|years? of age)\b/i);let n=m?Number(m[1]||m[2]||m[3]):NaN;return n>0&&n<120?n:null;}
+function extractDuration(s){let m=s.match(/\b\d+\s*(?:minutes?|mins?|hours?|hrs?|days?|weeks?|months?)\b/i)||s.match(/\d+\s*(?:నిమిషాలు|నిమిషాల|గంటలు|గంటల|రోజులు|రోజుల|వారాలు|వారాల|నెలలు|నెలల)/);if(m)return m[0];if(/ఒక గంట|గంట క్రితం|గంట నుంచి|గంటల నుంచి|రెండు గంట|మూడు గంట|నాలుగు గంట|ఐదు గంట|ఆరు గంట|ఏడు గంట|ఎనిమిది గంట|తొమ్మిది గంట|పది గంట|కొన్ని గంట|ఈ ఉదయం నుంచి|నిన్నటి నుంచి|one hour|an hour|two hours|three hours|since morning|since yesterday/i.test(s))return s;return null;}
+function answerPending(s){
+ const d=state.details,p=state.pending;
+ if(!p)return;
+ if(p==="duration"){d.duration=extractDuration(s)||s;state.pending=null;return;}
+ if(p==="otherSymptoms"){d.otherSymptoms=isNone(s)?"none":s;state.pending=null;return;}
+ if(p==="age"){d.age=extractAge(s);if(d.age!==null)state.pending=null;return;}
+ if(p==="conditions"){d.conditions=isNone(s)?"none":s;state.pending=null;return;}
+ if(p==="allergies"){d.allergies=isNone(s)?"none":s;state.pending=null;return;}
 }
-
-function response(text, urgentFlag) { return { reply:text, urgent:!!urgentFlag, details:Object.assign({},state.details) }; }
-function reply(input, lang) {
- const s=String(input||"").trim();
- if(!s) return response(state.language==="en"?"Please describe what is troubling you.":"మీకు ఉన్న సమస్యను మీ మాటల్లో చెప్పండి.",false);
+function response(reply,urgentFlag){return {reply,urgent:!!urgentFlag,details:Object.assign({},state.details)};}
+function next(){
+ const en=state.language==="en",d=state.details;
+ if(!d.duration){state.pending="duration";return en?"When did this start?":"ఇది ఎప్పటి నుంచి ఉంది?";}
+ if(d.otherSymptoms===null){state.pending="otherSymptoms";return en?"Do you have any other symptoms? You can say 'none'.":"ఇంకా ఏవైనా లక్షణాలు ఉన్నాయా? లేకపోతే 'లేవు' అని చెప్పండి.";}
+ if(d.age===null){state.pending="age";return en?"What is your age?":"మీ వయస్సు ఎంత?";}
+ if(d.conditions===null){state.pending="conditions";return en?"Do you have any long-term health conditions such as diabetes, asthma or high blood pressure? Say 'none' if not.":"షుగర్, బీపీ, ఆస్తమా వంటి దీర్ఘకాలిక ఆరోగ్య సమస్యలు ఉన్నాయా? లేకపోతే 'లేవు' అని చెప్పండి.";}
+ if(d.allergies===null){state.pending="allergies";return en?"Do you have any medicine allergies? Say 'none' if not.":"ఏవైనా మందుల అలర్జీలు ఉన్నాయా? లేకపోతే 'లేవు' అని చెప్పండి.";}
+ state.pending=null;
+ return en?"Thank you. I recorded the details you provided in this conversation. This prototype cannot diagnose or select or dispense medicines. A qualified healthcare professional must review your symptoms, age, medical history and allergies before treatment. Seek urgent care if symptoms are severe, sudden or worsening.":"ధన్యవాదాలు. మీరు చెప్పిన వివరాలను ఈ సంభాషణలో నమోదు చేశాను. ఈ ప్రోటోటైప్ వ్యాధిని నిర్ధారించదు, మందులను ఎంచుకోదు లేదా పంపిణీ చేయదు. చికిత్సకు ముందు వైద్య నిపుణుడు మీ లక్షణాలు, వయస్సు, ఆరోగ్య చరిత్ర, అలర్జీలను పరిశీలించాలి. లక్షణాలు తీవ్రమైతే, అకస్మాత్తుగా వస్తే లేదా పెరుగుతుంటే వెంటనే వైద్య సహాయం పొందండి.";
+}
+function reply(input,lang){
+ const s=String(input||"").trim();if(!s)return response("మీ సమస్యను మీ మాటల్లో చెప్పండి.",false);
  state.language=lang==="en"?"en":(/[అ-హ]/.test(s)?"te":state.language);
  const en=state.language==="en";
- const emergency=urgentRules.find(x=>x.re.test(s));
- if(emergency) return response(en?emergency.en:emergency.te,true);
-
+ const emergency=urgent.find(x=>x.re.test(s));if(emergency)return response(en?emergency.en:emergency.te,true);
+ if(state.topic){
+   // An answer to the currently pending question is handled before looking for a new symptom.
+   answerPending(s);
+   if(state.pending==="age"&&state.details.age===null)return response(en?"Please tell me your age in years, for example: 20 years.":"దయచేసి మీ వయస్సును సంవత్సరాల్లో చెప్పండి. ఉదాహరణ: 20 సంవత్సరాలు.",false);
+   return response(next(),false);
+ }
  const topic=topics.find(x=>x.re.test(s));
- if(!state.topic && topic) {
-   state.topic=topic.id; extract(s);
-   return response(en?topic.en:topic.te,false);
- }
- if(state.topic) {
-   extract(s);
-   const d=state.details;
-   if(!d.duration) return response(en?"When did this start?":"ఇది ఎప్పటి నుంచి ఉంది?",false);
-   if(d.otherSymptoms===null) return response(en?"Do you have any other symptoms? You can say 'none'.":"ఇంకా ఏవైనా లక్షణాలు ఉన్నాయా? లేకపోతే 'లేవు' అని చెప్పండి.",false);
-   if(d.age===null) return response(en?"What is your age?":"మీ వయస్సు ఎంత?",false);
-   if(d.conditions===null) return response(en?"Do you have any long-term health conditions, such as diabetes, asthma or high blood pressure? Say 'none' if not.":"షుగర్, బీపీ, ఆస్తమా వంటి దీర్ఘకాలిక ఆరోగ్య సమస్యలు ఉన్నాయా? లేకపోతే 'లేవు' అని చెప్పండి.",false);
-   if(d.allergies===null) return response(en?"Do you have any medicine allergies? Say 'none' if not.":"ఏవైనా మందుల అలర్జీలు ఉన్నాయా? లేకపోతే 'లేవు' అని చెప్పండి.",false);
-   return response(en?
-    "Thank you. I have recorded the details in this conversation. This prototype cannot diagnose or select or dispense medicines. A qualified healthcare professional must review your symptoms, age, medical history and allergies before treatment. Seek urgent care if symptoms are severe, sudden or worsening.":
-    "ధన్యవాదాలు. మీరు చెప్పిన వివరాలను ఈ సంభాషణలో నమోదు చేశాను. ఈ ప్రోటోటైప్ వ్యాధిని నిర్ధారించదు, మందులను ఎంచుకోదు లేదా పంపిణీ చేయదు. చికిత్సకు ముందు వైద్య నిపుణుడు మీ లక్షణాలు, వయస్సు, ఆరోగ్య చరిత్ర, అలర్జీలను పరిశీలించాలి. లక్షణాలు తీవ్రమైతే, అకస్మాత్తుగా వస్తే లేదా పెరుగుతుంటే వెంటనే వైద్య సహాయం పొందండి.",false);
- }
- return response(en?
-  "I'm listening. Describe what you feel in your own words, and tell me when it started.":
-  "నేను వింటున్నాను. మీ సమస్యను మీ మాటల్లో వివరించండి. ఎప్పటి నుంచి ఉంది, ఎలా అనిపిస్తోంది చెప్పండి.",false);
+ if(topic){state.topic=topic.id;state.details=blank().details;return response(en?topic.en:topic.te,false);}
+ return response(en?"I'm listening. Describe what you feel in your own words and when it started.":"నేను వింటున్నాను. మీ సమస్యను మీ మాటల్లో వివరించండి. ఎప్పటి నుంచి ఉంది చెప్పండి.",false);
 }
-
-window.MedicalMithraAI={
- respond:reply,
- reset:function(){state=blank();},
- getState:function(){return JSON.parse(JSON.stringify(state));}
-};
+window.MedicalMithraAI={respond:reply,reset:function(){state=blank();},getState:function(){return JSON.parse(JSON.stringify(state));}};
 })();
