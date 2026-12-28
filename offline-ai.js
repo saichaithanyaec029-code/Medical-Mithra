@@ -47,10 +47,13 @@
 
   const isNone = s => /లేవు|లేదు|ఏమీ లేదు|ఏమీ లేవు|ఏమి లేదు|ఏమి లేవు|సమస్య లేదు|no symptoms|no allergies|no medical conditions|no medicines|none|nothing|not taking/i.test(s);
 
-  function extractAge(s) {
+  function extractAge(s, allowBare) {
     const m = s.match(/(?:నా\s*)?(?:వయస్సు|వయసు)\s*(\d{1,3})|\b(?:i am|i'm|age is|aged)\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:years? old|yrs? old|years? of age|years?)\b/i);
     let n = m ? Number(m[1] || m[2] || m[3]) : NaN;
-    if (!(n > 0 && n < 120)) {
+    const durationWords = /\b(?:minutes?|mins?|hours?|hrs?|days?|weeks?|months?)\b|నిమిష|గంట|రోజు|వారం|నెల/i.test(s);
+    if (!(n > 0 && n < 120) && allowBare && !durationWords && /^\s*\d{1,3}\s*$/.test(s)) n = Number(s.trim());
+    const ageContext = /age|years? old|years? of age|aged|i am|i'm|వయస్సు|వయసు/i.test(s) || (allowBare && !durationWords);
+    if (!(n > 0 && n < 120) && ageContext) {
       const words = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
       const w = s.toLowerCase().match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ]?(one|two|three|four|five|six|seven|eight|nine))?\b/);
       if (w) n = words[w[1]] + (w[2] ? words[w[2]] : 0);
@@ -85,7 +88,7 @@
     if (p === "onset") { d.onset = yesAnswer(s) ? "sudden" : "not sudden"; state.pending = null; return; }
     if (p === "severity") { d.severity = s; state.pending = null; return; }
     if (p === "otherSymptoms") { d.otherSymptoms = isNone(s) ? "none" : s; state.pending = null; return; }
-    if (p === "age") { d.age = extractAge(s); if (d.age !== null) state.pending = null; return; }
+    if (p === "age") { d.age = extractAge(s, true); if (d.age !== null) state.pending = null; return; }
     if (p === "conditions") { d.conditions = isNone(s) ? "none" : s; state.pending = null; return; }
     if (p === "allergies") { d.allergies = isNone(s) ? "none" : s; state.pending = null; return; }
     if (p === "medicines") { d.medicines = isNone(s) ? "none" : s; state.pending = null; return; }
@@ -172,7 +175,7 @@
       return result(en ? "I am listening. Tell me your main symptom and when it started." : "నేను వింటున్నాను. మీ ప్రధాన సమస్య ఏమిటి, ఎప్పటి నుంచి ఉందో చెప్పండి.", false);
     }
 
-    const age = extractAge(s);
+    const age = extractAge(s, state.pending === "age");
     if (age !== null) {
       state.details.age = age;
       if (state.pending === "age") state.pending = null;
