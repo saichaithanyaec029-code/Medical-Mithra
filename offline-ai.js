@@ -23,7 +23,7 @@ function answerPending(s){
  const d=state.details,p=state.pending;
  if(!p)return;
  if(p==="duration"){d.duration=extractDuration(s)||s;state.pending="onset";return;}
- if(p==="onset"){d.onset=isNone(s)||/లేదు|కాదు|no|not sudden|gradual/i.test(s)?"not sudden":s;state.pending=null;return;}
+ if(p==="onset"){if(/అవును|yes|sudden|ఒక్కసారిగా/i.test(s)){d.onset="sudden severe";state.pending="urgent";}else{d.onset="not sudden";state.pending=null;}return;}
  if(p==="otherSymptoms"){d.otherSymptoms=isNone(s)?"none":s;state.pending=null;return;}
  if(p==="age"){d.age=extractAge(s);if(d.age!==null)state.pending=null;return;}
  if(p==="conditions"){d.conditions=isNone(s)?"none":s;state.pending=null;return;}
@@ -52,8 +52,8 @@ function reply(input,lang){
    if(state.pending!=="age"&&state.pending!=="conditions"&&state.pending!=="allergies"&&state.pending!=="otherSymptoms"&&state.pending!=="duration"&&state.pending!=="onset"&&age!==null){}
    // An answer to the currently pending question is handled before looking for a new symptom.
    if(age===null)answerPending(s);
+   if(state.pending==="urgent"){const e=urgent[1];state.pending=null;state.completed=true;return response(en?e.en:e.te,true);}
    if(state.pending==="age"&&state.details.age===null)return response(en?"Please tell me your age in years, for example: 20 years.":"దయచేసి మీ వయస్సును సంవత్సరాల్లో చెప్పండి. ఉదాహరణ: 20 సంవత్సరాలు.",false);
-   if(state.pending==="onset"&&/అవును|yes|sudden|ఒక్కసారిగా/i.test(s)){const e=urgent[1];state.pending=null;return response(en?e.en:e.te,true);}
    return response(next(),false);
  }
  const topic=topics.find(x=>x.re.test(s));
