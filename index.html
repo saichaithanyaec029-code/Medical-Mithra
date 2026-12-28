@@ -182,7 +182,8 @@ footer{text-align:center;color:#9aa8b5;font-size:10px;padding:25px 0 0}
   <div id="assessmentNotice" class="notice">A qualified healthcare professional must review the assessment before treatment.</div>
  </div>
  <div class="panel" id="medicineResult" style="margin-top:16px;display:none">
-  <h3>Clinician-verified medicine information</h3>
+  <h3>Automatic AI Medicine Information</h3>
+  <p class="muted">Opens automatically after symptom assessment. Shows clinician-entered medicine details when available; never guesses a tablet or dose from symptoms alone.</p>
   <div id="approvedMedicineCard"></div>
  </div>
 </section>
@@ -351,7 +352,7 @@ async function askAI(userText){
   const result=window.MedicalMithraAI.respond(userText,conversationLanguage==="en-IN"?"en":"te");
   const reply=String(result.reply||"దయచేసి మీ సమస్యను వివరించండి.");
   renderAssessment(result);
-  if(result.completed&&!result.urgent){document.getElementById("medicineResult").style.display="block";renderApprovedMedicine();}
+  if(result.completed&&!result.urgent){document.getElementById("medicineResult").style.display="block";await renderAutomaticMedicineInfo(result);}
   messages.push({role:"model",text:reply});lastReply=reply;addChatMessage(reply,"model");
   setAIStatus("Offline • Prototype");setStatus(voiceActive?"AI replied. Listening again...":"Offline reply received.");
   if(voiceActive)await speak(reply);
@@ -567,16 +568,32 @@ function authorizeMedicine(){
  renderApprovedMedicine();
  document.getElementById("medicineResult").style.display="block";
 }
-function renderApprovedMedicine(){
+async function renderAutomaticMedicineInfo(result){
  const box=document.getElementById("approvedMedicineCard");
  if(!box)return;
- if(!authorizedMedicine){box.innerHTML='<p class="muted">The symptom assessment is complete. This prototype does not prescribe or select a tablet. A qualified clinician must verify the medicine and instructions before use.</p>';return;}
+ box.innerHTML='<p class="muted">Assessment complete. Checking clinician-approved information…</p>';
+ if(!authorizedMedicine){
+  box.innerHTML='<div class="record"><span class="pill">AUTOMATIC REVIEW COMPLETE</span><h3>No medicine selected</h3><p>The India catalogue is a medicine-name reference, not a clinically validated symptom-to-medicine decision system. It cannot safely decide which tablet is suitable for this patient.</p><p><strong>Next step:</strong> A qualified doctor or pharmacist must review the assessment and select any treatment.</p><p class="muted">No tablet name, photograph, dose or usage instruction has been invented. Nothing will be dispensed from this result.</p></div>';
+  return;
+ }
  const m=authorizedMedicine;
+ let catalogueNote="";
+ try{
+  if(window.MedicalMithraCatalogue){
+   const db=await ensureCatalogueLoaded();
+   const q=m.composition.split(/[,+]/)[0].trim();
+   const matches=q?window.MedicalMithraCatalogue.search(db,q,5):[];
+   if(matches.length){
+    catalogueNote='<div class="record"><strong>Matching India catalogue reference</strong>'+matches.map(x=>'<p><strong>'+safeText(x.brandName||x.genericName||"Medicine")+'</strong>'+(x.genericName&&x.brandName?' · Generic: '+safeText(x.genericName):'')+(x.doseForm?' · '+safeText(x.doseForm):'')+(x.therapeuticRole?'<br>Catalogue role: '+safeText(x.therapeuticRole):'')+(x.indication?'<br>Listed indication: '+safeText(x.indication):'')+'</p>').join("")+'<p class="muted">Catalogue match only; it does not verify patient suitability or dosing.</p></div>';
+   }else catalogueNote='<p class="muted">No matching generic-name entry found in the local catalogue.</p>';
+  }
+ }catch(e){catalogueNote='<p class="muted">Catalogue unavailable; showing clinician-entered details only.</p>';}
  box.innerHTML='<div class="record" style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">'+
- (m.image?'<img src="'+m.image+'" alt="Doctor supplied medicine pack" style="width:130px;max-height:170px;object-fit:contain;border-radius:12px">':'<div style="width:130px;min-height:120px;display:grid;place-items:center;background:#eef4f5;border-radius:12px;font-size:42px">💊</div>')+
- '<div style="flex:1;min-width:180px"><span class="pill">DOCTOR-APPROVED DEMO ENTRY</span><h3>'+safeText(m.name)+'</h3><p><strong>Composition:</strong> '+safeText(m.composition)+'</p><p><strong>Strength:</strong> '+safeText(m.strength)+'</p><p><strong>Manufacturer:</strong> '+safeText(m.manufacturer||"Not entered")+'</p><p><strong>Doctor instructions:</strong> '+safeText(m.instructions)+'</p></div></div>'+
- '<p class="muted">Image supplied by the clinician. Confirm the physical pack and prescription before any real-world use. This demo does not dispense medicine.</p>';
+ (m.image?'<img src="'+m.image+'" alt="Clinician supplied medicine pack" style="width:130px;max-height:170px;object-fit:contain;border-radius:12px">':'<div style="width:130px;min-height:120px;display:grid;place-items:center;background:#eef4f5;border-radius:12px;font-size:42px">💊</div>')+
+ '<div style="flex:1;min-width:180px"><span class="pill">CLINICIAN-ENTERED DEMO INFORMATION</span><h3>'+safeText(m.name)+'</h3><p><strong>Composition:</strong> '+safeText(m.composition)+'</p><p><strong>Strength:</strong> '+safeText(m.strength)+'</p><p><strong>Manufacturer:</strong> '+safeText(m.manufacturer||"Not entered")+'</p><p><strong>Clinician instructions:</strong> '+safeText(m.instructions)+'</p></div></div>'+
+ catalogueNote+'<p class="muted">Local demonstration entry, not an independently verified prescription. Confirm the pack and instructions with the treating clinician. This website does not dispense medicine.</p>';
 }
+function renderApprovedMedicine(){return renderAutomaticMedicineInfo({});}
 
 function previewImage(event){
  const file=event.target.files&&event.target.files[0];
