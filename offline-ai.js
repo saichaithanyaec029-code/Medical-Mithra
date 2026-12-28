@@ -21,8 +21,11 @@ function extract(s){
  const d=state.details;
  let m=s.match(/\b(?:age\s*(?:is)?\s*)?(\d{1,3})\s*(?:years?\s*old|yrs?\s*old|years?|yrs?)\b/i)||s.match(/వయస్సు\s*(\d{1,3})/);
  if(m&&+m[1]>0&&+m[1]<120)d.age=+m[1];
- m=s.match(/\b(\d+)\s*(minutes?|mins?|hours?|hrs?|days?|weeks?)\b/i)||s.match(/(\d+)\s*(నిమిషాలు|గంటలు|రోజులు|వారాలు)/);
+ m=s.match(/\b(\d+)\s*(minutes?|mins?|hours?|hrs?|days?|weeks?)\b/i)||s.match(/(\d+)\s*(నిమిషాలు|నిమిషాల|గంటలు|గంటల|రోజులు|రోజుల|వారాలు|వారాల)/);
  if(m)d.duration=m[0];
+ else if(has(s,/ఒక గంట|ఒకరోజు|ఒక రోజు|one hour|an hour/i))d.duration=s;
+ else if(has(s,/రెండు గంట|మూడు గంట|నాలుగు గంట|ఐదు గంట|ఆరు గంట|ఏడు గంట|ఎనిమిది గంట|తొమ్మిది గంట|పది గంట|two hours|three hours|four hours|five hours/i))d.duration=s;
+ else if(has(s,/కొన్ని గంటలు|కొన్ని గంటల|గంట క్రితం|గంటల క్రితం|since this morning|since yesterday/i))d.duration=s;
  if(has(s,/నీరసం|దద్దుర్లు|తల తిరగ|weakness|rash|dizz|vomit|వాంతి|జ్వరం|fever/i))d.otherSymptoms=s;
  if(has(s,/అలర్జీ లేదు|అలర్జీలు లేవు|no allergies|no known allergies/i))d.allergies="none";
  else if(has(s,/అలర్జీ|allerg/i))d.allergies=s;
