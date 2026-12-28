@@ -14,7 +14,7 @@ const topics=[
 {id:"vomit",re:/వాంతి|వాంతులు|వాంతి వస్త|వికారం|vomit|vomiting|nausea/i,te:"ఎన్ని సార్లు వాంతులు అయ్యాయి? నీళ్లు తాగి ఉంచుకోగలుగుతున్నారా?",en:"How many times have you vomited? Can you keep fluids down?"},
 {id:"diarrhea",re:/విరేచనాలు|లూజ్ మోషన్స్|loose motions|diarrhea|diarrhoea/i,te:"ఈ రోజు ఎన్ని సార్లు విరేచనాలు అయ్యాయి? మలంలో రక్తం ఉందా?",en:"How many episodes have you had today? Is there blood in the stool?"}
 ];
-const blank=()=>({language:"te",topic:null,pending:null,details:{age:null,duration:null,otherSymptoms:null,conditions:null,allergies:null}});
+const blank=()=>({language:"te",topic:null,pending:null,completed:false,details:{age:null,duration:null,onset:null,otherSymptoms:null,conditions:null,allergies:null}});
 let state=blank();
 const isNone=s=>/లేవు|లేదు|ఏమీ లేదు|ఏమీ లేవు|ఏమి లేదు|ఏమి లేవు|సమస్య లేదు|no symptoms|no allergies|no known allergies|no medical conditions|none|nothing/i.test(s);
 function extractAge(s){let m=s.match(/(?:నా\s*)?(?:వయస్సు|వయసు)\s*(\d{1,3})|\b(?:i am|i'm|age is|aged)\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:years? old|yrs? old|years? of age)\b/i);let n=m?Number(m[1]||m[2]||m[3]):NaN;return n>0&&n<120?n:null;}
@@ -22,7 +22,8 @@ function extractDuration(s){let m=s.match(/\b\d+\s*(?:minutes?|mins?|hours?|hrs?
 function answerPending(s){
  const d=state.details,p=state.pending;
  if(!p)return;
- if(p==="duration"){d.duration=extractDuration(s)||s;state.pending=null;return;}
+ if(p==="duration"){d.duration=extractDuration(s)||s;state.pending="onset";return;}
+ if(p==="onset"){d.onset=isNone(s)||/లేదు|కాదు|no|not sudden|gradual/i.test(s)?"not sudden":s;state.pending=null;return;}
  if(p==="otherSymptoms"){d.otherSymptoms=isNone(s)?"none":s;state.pending=null;return;}
  if(p==="age"){d.age=extractAge(s);if(d.age!==null)state.pending=null;return;}
  if(p==="conditions"){d.conditions=isNone(s)?"none":s;state.pending=null;return;}
@@ -36,7 +37,7 @@ function next(){
  if(d.age===null){state.pending="age";return en?"What is your age?":"మీ వయస్సు ఎంత?";}
  if(d.conditions===null){state.pending="conditions";return en?"Do you have any long-term health conditions such as diabetes, asthma or high blood pressure? Say 'none' if not.":"షుగర్, బీపీ, ఆస్తమా వంటి దీర్ఘకాలిక ఆరోగ్య సమస్యలు ఉన్నాయా? లేకపోతే 'లేవు' అని చెప్పండి.";}
  if(d.allergies===null){state.pending="allergies";return en?"Do you have any medicine allergies? Say 'none' if not.":"ఏవైనా మందుల అలర్జీలు ఉన్నాయా? లేకపోతే 'లేవు' అని చెప్పండి.";}
- state.pending=null;
+ state.pending=null;state.completed=true;
  return en?"Thank you. I recorded the details you provided in this conversation. This prototype cannot diagnose or select or dispense medicines. A qualified healthcare professional must review your symptoms, age, medical history and allergies before treatment. Seek urgent care if symptoms are severe, sudden or worsening.":"ధన్యవాదాలు. మీరు చెప్పిన వివరాలను ఈ సంభాషణలో నమోదు చేశాను. ఈ ప్రోటోటైప్ వ్యాధిని నిర్ధారించదు, మందులను ఎంచుకోదు లేదా పంపిణీ చేయదు. చికిత్సకు ముందు వైద్య నిపుణుడు మీ లక్షణాలు, వయస్సు, ఆరోగ్య చరిత్ర, అలర్జీలను పరిశీలించాలి. లక్షణాలు తీవ్రమైతే, అకస్మాత్తుగా వస్తే లేదా పెరుగుతుంటే వెంటనే వైద్య సహాయం పొందండి.";
 }
 function reply(input,lang){
@@ -44,10 +45,15 @@ function reply(input,lang){
  state.language=lang==="en"?"en":(/[అ-హ]/.test(s)?"te":state.language);
  const en=state.language==="en";
  const emergency=urgent.find(x=>x.re.test(s));if(emergency)return response(en?emergency.en:emergency.te,true);
+ if(state.topic&&state.completed){const newTopic=topics.find(x=>x.re.test(s));if(newTopic){state=blank();state.language=en?"en":"te";state.topic=newTopic.id;return response(en?newTopic.en:newTopic.te,false);}return response(en?"This symptom check is complete. Start a new conversation to discuss another concern.":"ఈ లక్షణాల వివరాల సేకరణ పూర్తయింది. మరో సమస్య గురించి మాట్లాడాలంటే కొత్త సంభాషణ ప్రారంభించండి.",false);}
  if(state.topic){
+   // Extract clearly stated details even if the patient answers out of order.
+   const age=extractAge(s);if(age!==null){state.details.age=age;if(state.pending==="age")state.pending=null;}
+   if(state.pending!=="age"&&state.pending!=="conditions"&&state.pending!=="allergies"&&state.pending!=="otherSymptoms"&&state.pending!=="duration"&&state.pending!=="onset"&&age!==null){}
    // An answer to the currently pending question is handled before looking for a new symptom.
-   answerPending(s);
+   if(age===null)answerPending(s);
    if(state.pending==="age"&&state.details.age===null)return response(en?"Please tell me your age in years, for example: 20 years.":"దయచేసి మీ వయస్సును సంవత్సరాల్లో చెప్పండి. ఉదాహరణ: 20 సంవత్సరాలు.",false);
+   if(state.pending==="onset"&&/అవును|yes|sudden|ఒక్కసారిగా/i.test(s)){const e=urgent[1];state.pending=null;return response(en?e.en:e.te,true);}
    return response(next(),false);
  }
  const topic=topics.find(x=>x.re.test(s));
