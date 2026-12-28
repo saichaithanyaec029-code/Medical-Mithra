@@ -194,6 +194,61 @@ footer{color:#718da5}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 
+
+/* Visible floating medical scene: ambulances, pills, crosses and care symbols */
+.medical-float-layer{
+ position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;
+}
+.float-med{position:absolute;display:block;opacity:.7;filter:drop-shadow(0 5px 12px #00d9b855);will-change:transform}
+.ambulance{font-size:clamp(24px,3vw,38px);opacity:.82}
+.a1{top:17%;left:-70px;animation:ambulanceDrive 24s linear infinite}
+.a2{top:66%;left:-80px;font-size:27px;animation:ambulanceDrive 31s linear infinite 8s;opacity:.58}
+.a3{top:42%;right:-70px;font-size:25px;animation:ambulanceReverse 29s linear infinite 4s;opacity:.55}
+.med-cross{font-size:30px;color:#39f2cb;text-shadow:0 0 18px #19d9b9;opacity:.42}
+.c1{top:27%;right:12%;animation:floatUpDown 7s ease-in-out infinite,softSpin 15s linear infinite}
+.c2{bottom:18%;left:8%;font-size:23px;animation:floatUpDown 8s ease-in-out infinite -3s}
+.med-pill{font-size:25px;opacity:.62}
+.p1{top:52%;right:7%;animation:medDrift 12s ease-in-out infinite}
+.p2{bottom:12%;right:26%;font-size:20px;animation:medDrift 15s ease-in-out infinite -5s}
+.med-heart{font-size:25px;opacity:.48}
+.h1{top:13%;left:43%;animation:floatUpDown 6s ease-in-out infinite -2s}
+.h2{bottom:28%;right:43%;animation:floatUpDown 9s ease-in-out infinite -4s}
+@keyframes ambulanceDrive{
+ 0%{transform:translate3d(0,0,0) rotate(0)}
+ 20%{transform:translate3d(22vw,-13px,0) rotate(-3deg)}
+ 50%{transform:translate3d(55vw,10px,0) rotate(2deg)}
+ 80%{transform:translate3d(88vw,-9px,0) rotate(-2deg)}
+ 100%{transform:translate3d(calc(100vw + 110px),0,0) rotate(0)}
+}
+@keyframes ambulanceReverse{
+ 0%{transform:translate3d(0,0,0) scaleX(-1)}
+ 50%{transform:translate3d(-48vw,15px,0) scaleX(-1)}
+ 100%{transform:translate3d(calc(-100vw - 100px),-8px,0) scaleX(-1)}
+}
+@keyframes floatUpDown{
+ 0%,100%{translate:0 0;rotate:-8deg}
+ 50%{translate:0 -28px;rotate:8deg}
+}
+@keyframes medDrift{
+ 0%,100%{translate:0 0;rotate:-18deg}
+ 50%{translate:20px -24px;rotate:25deg}
+}
+@keyframes softSpin{to{rotate:360deg}}
+/* Keep decorative animation behind all usable controls */
+.sidebar,.main{position:relative;z-index:3}
+.sidebar{position:fixed}
+@media(max-width:700px){
+ .float-med{opacity:.48}
+ .ambulance{font-size:25px}
+ .a1{top:21%;animation-duration:19s}
+ .a2{top:73%;animation-duration:24s}
+ .a3{top:49%;animation-duration:26s}
+ .c1{right:5%}.h1{left:68%}.p1{right:3%}
+}
+@media(prefers-reduced-motion:reduce){
+ .float-med{animation:none!important}
+}
+
 </style>
 </head>
 <body>
