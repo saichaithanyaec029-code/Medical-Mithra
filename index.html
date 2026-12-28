@@ -339,7 +339,7 @@ async function askAI(userText){
   const result=window.MedicalMithraAI.respond(userText,conversationLanguage==="en-IN"?"en":"te");
   const reply=String(result.reply||"దయచేసి మీ సమస్యను వివరించండి.");
   renderAssessment(result);
-  if(result.completed){document.getElementById("medicineResult").style.display="block";renderApprovedMedicine();}
+  if(result.completed&&!result.urgent){document.getElementById("medicineResult").style.display="block";renderApprovedMedicine();}
   messages.push({role:"model",text:reply});lastReply=reply;addChatMessage(reply,"model");
   setAIStatus("Offline • Prototype");setStatus(voiceActive?"AI replied. Listening again...":"Offline reply received.");
   if(voiceActive)await speak(reply);
