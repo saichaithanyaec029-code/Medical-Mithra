@@ -1,4 +1,4 @@
-/* Medical Mithra Offline AI v2: safe bilingual symptom-intake prototype. */
+/* Medical Mithra Offline AI v3: bilingual intake with answer slots; not a diagnostic or prescribing system. */
 (function(){
 "use strict";
 const urgent=[
@@ -14,20 +14,37 @@ const topics=[
 {id:"vomit",re:/వాంతి|వాంతులు|vomit|vomiting|nausea/i,te:"ఎన్ని సార్లు వాంతులు అయ్యాయి? నీళ్లు తాగి ఉంచుకోగలుగుతున్నారా?",en:"How many times have you vomited? Can you keep fluids down?"},
 {id:"diarrhea",re:/విరేచనాలు|loose motions|diarrhea|diarrhoea/i,te:"ఈ రోజు ఎన్ని సార్లు విరేచనాలు అయ్యాయి? మలంలో రక్తం ఉందా?",en:"How many episodes have you had today? Is there blood in the stool?"}
 ];
-let state={language:"te",topic:null,turns:0};
-function reply(s,lang){
- s=String(s||"").trim();if(!s)return {reply:lang==="en"?"Please describe what is troubling you.":"మీకు ఉన్న సమస్యను చెప్పండి.",urgent:false};
+const fresh=()=>({language:"te",topic:null,turns:0,details:{age:null,duration:null,otherSymptoms:null,conditions:null,allergies:null}});
+let state=fresh();
+const has=(s,re)=>re.test(s);
+function extract(s){
+ const d=state.details;
+ let m=s.match(/\b(?:age\s*(?:is)?\s*)?(\d{1,3})\s*(?:years?\s*old|yrs?\s*old|years?|yrs?)\b/i)||s.match(/వయస్సు\s*(\d{1,3})/);
+ if(m&&+m[1]>0&&+m[1]<120)d.age=+m[1];
+ m=s.match(/\b(\d+)\s*(minutes?|mins?|hours?|hrs?|days?|weeks?)\b/i)||s.match(/(\d+)\s*(నిమిషాలు|గంటలు|రోజులు|వారాలు)/);
+ if(m)d.duration=m[0];
+ if(has(s,/నీరసం|దద్దుర్లు|తల తిరగ|weakness|rash|dizz|vomit|వాంతి|జ్వరం|fever/i))d.otherSymptoms=s;
+ if(has(s,/అలర్జీ లేదు|అలర్జీలు లేవు|no allergies|no known allergies/i))d.allergies="none";
+ else if(has(s,/అలర్జీ|allerg/i))d.allergies=s;
+ if(has(s,/దీర్ఘకాలిక|షుగర్|మధుమేహం|బీపీ|asthma|diabetes|blood pressure|chronic|లేవు|లేదు|none/i))d.conditions=s;
+}
+function reply(input,lang){
+ const s=String(input||"").trim();
+ if(!s)return {reply:lang==="en"?"Please describe what is troubling you.":"మీకు ఉన్న సమస్యను చెప్పండి.",urgent:false};
  state.language=lang==="en"?"en":(/[అ-హ]/.test(s)?"te":state.language);
  const e=urgent.find(x=>x.re.test(s));if(e)return {reply:state.language==="en"?e.en:e.te,urgent:true};
  const t=topics.find(x=>x.re.test(s));
- if(t){state.topic=t.id;state.turns=1;return {reply:state.language==="en"?t.en:t.te,urgent:false};}
+ if(t){state.topic=t.id;state.turns=1;state.details=fresh().details;extract(s);return {reply:state.language==="en"?t.en:t.te,urgent:false};}
  if(state.topic){
- state.turns++;
- if(state.turns===2)return {reply:state.language==="en"?"Do you have any other symptoms, such as weakness, rash, dizziness, or pain elsewhere?":"ఇంకా నీరసం, దద్దుర్లు, తల తిరగడం లేదా వేరే చోట నొప్పి ఉన్నాయా?",urgent:false};
- if(state.turns===3)return {reply:state.language==="en"?"Please tell me your age and whether you have any long-term health condition or medicine allergy.":"మీ వయస్సు ఎంత? దీర్ఘకాలిక ఆరోగ్య సమస్యలు లేదా మందుల అలర్జీలు ఏమైనా ఉన్నాయా?",urgent:false};
- return {reply:state.language==="en"?"Thank you. I have noted these details in this conversation. I cannot diagnose or recommend medicines. Please contact a qualified healthcare professional for assessment. If symptoms become severe, seek urgent medical help.":"ధన్యవాదాలు. ఈ సంభాషణలో వివరాలు గుర్తుంచుకున్నాను. నేను వ్యాధిని నిర్ధారించలేను లేదా మందులు సూచించలేను. వైద్య పరీక్ష కోసం అర్హత కలిగిన వైద్య నిపుణుడిని సంప్రదించండి. లక్షణాలు తీవ్రమైతే వెంటనే వైద్య సహాయం పొందండి.",urgent:false};
+  extract(s);state.turns++;
+  const d=state.details, en=state.language==="en";
+  if(!d.duration&&state.turns<=2)return {reply:en?"How long has this been happening?":"ఇది ఎప్పటి నుంచి ఉంది?",urgent:false};
+  if(!d.otherSymptoms)return {reply:en?"Do you have any other symptoms, such as weakness, rash, dizziness, or pain elsewhere?":"ఇంకా నీరసం, దద్దుర్లు, తల తిరగడం లేదా వేరే చోట నొప్పి ఉన్నాయా?",urgent:false};
+  if(!d.age)return {reply:en?"What is your age?":"మీ వయస్సు ఎంత?",urgent:false};
+  if(!d.conditions||!d.allergies)return {reply:en?"Do you have any long-term health conditions or medicine allergies? Please say 'none' if you have none.":"దీర్ఘకాలిక ఆరోగ్య సమస్యలు లేదా మందుల అలర్జీలు ఏమైనా ఉన్నాయా? లేకపోతే 'లేవు' అని చెప్పండి.",urgent:false};
+  return {reply:en?"Thanks. I have recorded the details you provided in this conversation. I cannot diagnose or choose/dispense medicines. A qualified clinician must review your symptoms, age, conditions and allergies before any treatment. Seek urgent care if symptoms are severe or worsening.":"ధన్యవాదాలు. మీరు చెప్పిన వివరాలను ఈ సంభాషణలో గుర్తుంచుకున్నాను. నేను వ్యాధిని నిర్ధారించలేను లేదా మందులను ఎంచుకొని ఇవ్వలేను. చికిత్సకు ముందు వైద్య నిపుణుడు మీ లక్షణాలు, వయస్సు, ఆరోగ్య సమస్యలు, అలర్జీలను పరిశీలించాలి. లక్షణాలు తీవ్రమైతే లేదా పెరుగుతుంటే వెంటనే వైద్య సహాయం పొందండి.",urgent:false,details:Object.assign({},d)};
  }
- return {reply:state.language==="en"?"I'm listening. Please describe the problem in your own words, when it started, and how it feels.":"నేను వింటున్నాను. మీ సమస్యను మీ మాటల్లో వివరించండి. ఎప్పటి నుంచి ఉంది, ఎలా అనిపిస్తోంది చెప్పండి.",urgent:false};
+ return {reply:state.language==="en"?"I'm listening. Describe your problem in your own words, when it started, and how it feels.":"నేను వింటున్నాను. మీ సమస్యను మీ మాటల్లో వివరించండి. ఎప్పటి నుంచి ఉంది, ఎలా అనిపిస్తోంది చెప్పండి.",urgent:false};
 }
-window.MedicalMithraAI={respond:reply,reset:function(){state={language:"te",topic:null,turns:0};},getState:function(){return Object.assign({},state);}};
+window.MedicalMithraAI={respond:reply,reset:function(){state=fresh();},getState:function(){return JSON.parse(JSON.stringify(state));}};
 })();
