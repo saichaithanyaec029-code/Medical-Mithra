@@ -17,7 +17,20 @@ const topics=[
 const blank=()=>({language:"te",topic:null,pending:null,completed:false,details:{age:null,duration:null,onset:null,otherSymptoms:null,conditions:null,allergies:null}});
 let state=blank();
 const isNone=s=>/లేవు|లేదు|ఏమీ లేదు|ఏమీ లేవు|ఏమి లేదు|ఏమి లేవు|సమస్య లేదు|no symptoms|no allergies|no known allergies|no medical conditions|none|nothing/i.test(s);
-function extractAge(s){let m=s.match(/(?:నా\s*)?(?:వయస్సు|వయసు)\s*(\d{1,3})|\b(?:i am|i'm|age is|aged)\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:years? old|yrs? old|years? of age)\b/i);let n=m?Number(m[1]||m[2]||m[3]):NaN;return n>0&&n<120?n:null;}
+function extractAge(s){
+ const m=s.match(/(?:నా\s*)?(?:వయస్సు|వయసు)\s*(\d{1,3})|\b(?:i am|i'm|age is|aged)\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:years? old|yrs? old|years? of age|years?)\b/i);
+ let n=m?Number(m[1]||m[2]||m[3]):NaN;
+ if(!(n>0&&n<120)){
+  const words={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+  const w=s.toLowerCase().match(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ]?(one|two|three|four|five|six|seven|eight|nine))?\b/);
+  if(w)n=words[w[1]]+(w[2]?words[w[2]]:0);
+  else{
+   const te=s.match(/(ఇరవై|ముప్పై|నలభై|యాభై|అరవై|డెబ్బై|ఎనభై|తొంభై|పది|పదకొండు|పన్నెండు|పదమూడు|పద్నాలుగు|పదిహేను|పదహారు|పదిహేడు|పద్దెనిమిది|పంతొమ్మిది)(?:\s*(ఒకటి|రెండు|మూడు|నాలుగు|ఐదు|ఆరు|ఏడు|ఎనిమిది|తొమ్మిది))?/);
+   if(te){const tens={"ఇరవై":20,"ముప్పై":30,"నలభై":40,"యాభై":50,"అరవై":60,"డెబ్బై":70,"ఎనభై":80,"తొంభై":90,"పది":10,"పదకొండు":11,"పన్నెండు":12,"పదమూడు":13,"పద్నాలుగు":14,"పదిహేను":15,"పదహారు":16,"పదిహేడు":17,"పద్దెనిమిది":18,"పంతొమ్మిది":19};const units={"ఒకటి":1,"రెండు":2,"మూడు":3,"నాలుగు":4,"ఐదు":5,"ఆరు":6,"ఏడు":7,"ఎనిమిది":8,"తొమ్మిది":9};n=tens[te[1]]+(te[2]?units[te[2]]:0);}
+  }
+ }
+ return n>0&&n<120?n:null;
+}
 function extractDuration(s){let m=s.match(/\b\d+\s*(?:minutes?|mins?|hours?|hrs?|days?|weeks?|months?)\b/i)||s.match(/\d+\s*(?:నిమిషాలు|నిమిషాల|గంటలు|గంటల|రోజులు|రోజుల|వారాలు|వారాల|నెలలు|నెలల)/);if(m)return m[0];if(/ఒక గంట|గంట క్రితం|గంట నుంచి|గంటల నుంచి|రెండు గంట|మూడు గంట|నాలుగు గంట|ఐదు గంట|ఆరు గంట|ఏడు గంట|ఎనిమిది గంట|తొమ్మిది గంట|పది గంట|కొన్ని గంట|ఈ ఉదయం నుంచి|నిన్నటి నుంచి|one hour|an hour|two hours|three hours|since morning|since yesterday/i.test(s))return s;return null;}
 function answerPending(s){
  const d=state.details,p=state.pending;
