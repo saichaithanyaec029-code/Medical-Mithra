@@ -545,6 +545,7 @@ function showSymptomSupport(userText,reply){
  const text=(messages.map(m=>m.text).join(" ")+" "+userText+" "+reply).toLowerCase();
  const urgent=/(chest pain|severe breathing|difficulty breathing|shortness of breath|unconscious|seizure|confusion|stiff neck|blue lips|fainting|ఊపిరి ఆడక|ఛాతి నొప్పి|స్పృహ కోల్పో|మూర్ఛ)/i.test(text);
  const fever=/(\bfever\b|జ్వరం|high temperature|temperature)/i.test(text);
+ const wantsDoctor=/(worried|scared|nervous|anxious|talk to (a )?doctor|call (a )?doctor|డాక్టర్ తో మాట్లాడ|భయంగా|ఆందోళన)/i.test(text);
  if(urgent){
   document.getElementById("doctorCallPanel").style.display="block";
   document.getElementById("medicineResult").style.display="none";
@@ -559,6 +560,7 @@ function showSymptomSupport(userText,reply){
    renderAutomaticMedicineInfo({topic:"fever"});
   }
  }
+ if(wantsDoctor)document.getElementById("doctorCallPanel").style.display="block";
 }
 function callDoctor(){
  const input=document.getElementById("doctorPhone");
