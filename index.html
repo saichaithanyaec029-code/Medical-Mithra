@@ -515,7 +515,7 @@ async function askAI(userText){
   }finally{clearTimeout(requestTimer);}
   let data={};
   try{data=await response.json();}catch(parseError){throw new Error("AI server returned an unreadable response.");}
-  if(!response.ok)throw new Error(data.error||data.message||("AI server error ("+response.status+")"));
+  if(!response.ok){const providerDetail=String(data.details||data.error||data.message||("AI server error ("+response.status+")"));throw new Error("HTTP "+response.status+": "+providerDetail);}
   const reply=String(data.reply||"").trim();
   if(!reply)throw new Error("AI server returned an empty reply.");
   messages.push({role:"model",text:reply});lastReply=reply;addChatMessage(reply,"model");
