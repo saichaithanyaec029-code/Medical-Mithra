@@ -336,6 +336,7 @@ footer{color:#718da5}
   <h3>💬 Chat with a doctor</h3>
   <p class="muted">Start a private text consultation and share its one-time code with your doctor. No phone number is needed.</p>
   <button class="btn" onclick="startPatientDoctorChat()">Start doctor chat</button>
+  <button class="btn dark" onclick="callEmergency()">Emergency · 112</button>
   <p class="muted" id="patientDoctorChatStatus">Not connected yet.</p>
   <div class="record" id="patientDoctorRoomCode" style="display:none"><strong>Consultation code</strong><div id="patientDoctorRoomCodeValue" style="font-size:22px;letter-spacing:2px;font-weight:800;margin:8px 0"></div><button class="btn" onclick="copyPatientDoctorCode()">Copy code</button><p class="muted">Share this code only with your intended doctor.</p></div>
   <div id="patientDoctorChatMessages" class="chatbox" style="min-height:100px;max-height:260px"></div>
@@ -627,7 +628,7 @@ function showSymptomSupport(userText,reply){
  if(urgent){
   document.getElementById("doctorCallPanel").style.display="block";
   document.getElementById("medicineResult").style.display="none";
-  document.getElementById("doctorCallStatus").textContent="Warning signs mentioned. Call 112 now for emergency help; do not wait for a routine doctor call.";
+  doctorChatStatus("patient","Warning signs mentioned. Use Emergency · 112 now; do not wait for a chat reply.");
   return;
  }
  if(fever){
@@ -639,14 +640,6 @@ function showSymptomSupport(userText,reply){
   }
  }
  if(wantsDoctor)document.getElementById("doctorCallPanel").style.display="block";
-}
-function callDoctor(){
- const input=document.getElementById("doctorPhone");
- const digits=String(input.value||"").replace(/\D/g,"");
- if(digits.length!==10){document.getElementById("doctorCallStatus").textContent="Enter a valid 10-digit Indian mobile number.";return;}
- const number="+91"+digits;
- document.getElementById("doctorCallStatus").textContent="Opening your phone dialler for "+number+". Confirm the call on your device.";
- window.location.href="tel:"+number;
 }
 function callEmergency(){
  document.getElementById("doctorCallStatus").textContent="Opening emergency call to 112. Confirm the call on your device.";
