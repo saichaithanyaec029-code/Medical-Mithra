@@ -544,7 +544,7 @@ async function askAI(userText){
 function showSymptomSupport(userText,reply){
  const text=(messages.map(m=>m.text).join(" ")+" "+userText+" "+reply).toLowerCase();
  const urgent=/(chest pain|severe breathing|difficulty breathing|shortness of breath|unconscious|seizure|confusion|stiff neck|blue lips|fainting|ఊపిరి ఆడక|ఛాతి నొప్పి|స్పృహ కోల్పో|మూర్ఛ)/i.test(text);
- const fever=/(\\bfever\\b|జ్వరం|high temperature|temperature)/i.test(text);
+ const fever=/(\bfever\b|జ్వరం|high temperature|temperature)/i.test(text);
  if(urgent){
   document.getElementById("doctorCallPanel").style.display="block";
   document.getElementById("medicineResult").style.display="none";
@@ -562,7 +562,7 @@ function showSymptomSupport(userText,reply){
 }
 function callDoctor(){
  const input=document.getElementById("doctorPhone");
- const digits=String(input.value||"").replace(/\\D/g,"");
+ const digits=String(input.value||"").replace(/\D/g,"");
  if(digits.length!==10){document.getElementById("doctorCallStatus").textContent="Enter a valid 10-digit Indian mobile number.";return;}
  const number="+91"+digits;
  document.getElementById("doctorCallStatus").textContent="Opening your phone dialler for "+number+". Confirm the call on your device.";
