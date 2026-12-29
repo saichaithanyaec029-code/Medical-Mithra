@@ -519,7 +519,7 @@ async function askAI(userText){
   const reply=String(data.reply||"").trim();
   if(!reply)throw new Error("AI server returned an empty reply.");
   messages.push({role:"model",text:reply});lastReply=reply;addChatMessage(reply,"model");
-  setAIStatus("Online AI • Connected");setStatus(voiceActive?"AI replied. Listening again...":"AI reply received.");
+  const timing=data.diagnostics&&Number.isFinite(data.diagnostics.totalMs)?Math.round(data.diagnostics.totalMs/100)/10+"s":"timing unavailable";const usedModel=String(data.model||"Gemini");setAIStatus("Online AI • "+usedModel+" • "+timing);console.info("Medical Mithra AI diagnostics:",data.diagnostics||"not provided");setStatus(voiceActive?"AI replied. Listening again...":"AI reply received in "+timing+".");
   if(voiceActive)await speak(reply);
  }catch(error){
   console.error("Medical Mithra online AI error:",error);
