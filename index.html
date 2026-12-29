@@ -514,9 +514,10 @@ async function askAI(userText){
   if(voiceActive)await speak(reply);
  }catch(error){
   console.error("Medical Mithra online AI error:",error);
-  const message="క్షమించండి, AI సర్వర్‌తో కనెక్షన్ సమస్య వచ్చింది. ఇంటర్నెట్ కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి. మీ అత్యవసర లక్షణాలు ఉంటే చాట్ కోసం వేచి ఉండకుండా 112కు కాల్ చేయండి లేదా సమీప ఆసుపత్రికి వెళ్లండి.\n\nSorry, I couldn't connect to the AI service. Please check your internet and try again.";
+  const detail=String(error&&error.message?error.message:error||"Unknown error").slice(0,220);
+  const message="క్షమించండి, AI సర్వర్‌తో కనెక్షన్ సమస్య వచ్చింది. మళ్లీ ప్రయత్నించండి.\n\nSorry, AI connection failed. Technical detail: "+detail+"\n\nIf symptoms are urgent, do not wait for chat—call 112 or visit the nearest hospital.";
   addChatMessage(message,"model");
-  setStatus("Online AI connection problem. Please retry.");setAIStatus("AI connection error");
+  setStatus("AI error: "+detail);setAIStatus("AI connection error");
  }finally{busy=false;document.getElementById("sendButton").disabled=false;if(voiceActive&&!recognition)startListening();}
 }
 
