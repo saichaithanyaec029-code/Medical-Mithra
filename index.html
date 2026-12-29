@@ -332,6 +332,15 @@ footer{color:#718da5}
   <p class="muted">Opens automatically after symptom assessment. Shows clinician-entered medicine details when available; never guesses a tablet or dose from symptoms alone.</p>
   <div id="approvedMedicineCard"></div>
  </div>
+ <div class="panel" id="doctorCallPanel" style="margin-top:16px;display:none">
+  <h3>Talk to a doctor</h3>
+  <p class="muted">Enter your clinic doctor's phone number. Call opens your phone dialler for a normal voice call.</p>
+  <div class="field"><label>DOCTOR PHONE NUMBER</label><input id="doctorPhone" type="tel" inputmode="tel" placeholder="10-digit mobile number"></div>
+  <button class="btn" onclick="callDoctor()">📞 Call doctor</button>
+  <button class="btn dark" onclick="callEmergency()">Emergency · 112</button>
+  <p class="muted" id="doctorCallStatus">Phone calls use your device's normal calling service.</p>
+ </div>
+
 </section>
 
 <section class="page" id="patients">
@@ -396,6 +405,7 @@ footer{color:#718da5}
    <p class="muted" id="medicineApprovalStatus">No medicine has been authorized.</p>
   </div>
   <div class="notice">This prototype can summarize symptoms but does not autonomously prescribe. The clinician-entered medicine, instructions and image are demonstration data and are not independently verified.</div>
+  <div class="record"><strong>Patient call setup</strong><p class="muted">Give patients the clinic number to enter in the AI assistant's “Talk to a doctor” panel. This prototype starts a normal phone call; it does not yet provide in-app video calling or cloud call routing.</p></div>
   <div class="notice">Live doctor accounts, cloud records and consultations are not connected yet.</div>
  </div>
 </section>
@@ -519,6 +529,7 @@ async function askAI(userText){
   const reply=String(data.reply||"").trim();
   if(!reply)throw new Error("AI server returned an empty reply.");
   messages.push({role:"model",text:reply});lastReply=reply;addChatMessage(reply,"model");
+  showSymptomSupport(userText,reply);
   const timing=data.diagnostics&&Number.isFinite(data.diagnostics.totalMs)?Math.round(data.diagnostics.totalMs/100)/10+"s":"timing unavailable";const usedModel=String(data.model||"Gemini");setAIStatus("Online AI • "+usedModel+" • "+timing);console.info("Medical Mithra AI diagnostics:",data.diagnostics||"not provided");setStatus(voiceActive?"AI replied. Listening again...":"AI reply received in "+timing+".");
   if(voiceActive)await speak(reply);
  }catch(error){
@@ -528,6 +539,38 @@ async function askAI(userText){
   addChatMessage(message,"model");
   setStatus("AI error: "+detail);setAIStatus("AI connection error");
  }finally{busy=false;document.getElementById("sendButton").disabled=false;if(voiceActive&&!recognition)startListening();}
+}
+
+function showSymptomSupport(userText,reply){
+ const text=(messages.map(m=>m.text).join(" ")+" "+userText+" "+reply).toLowerCase();
+ const urgent=/(chest pain|severe breathing|difficulty breathing|shortness of breath|unconscious|seizure|confusion|stiff neck|blue lips|fainting|ఊపిరి ఆడక|ఛాతి నొప్పి|స్పృహ కోల్పో|మూర్ఛ)/i.test(text);
+ const fever=/(\\bfever\\b|జ్వరం|high temperature|temperature)/i.test(text);
+ if(urgent){
+  document.getElementById("doctorCallPanel").style.display="block";
+  document.getElementById("medicineResult").style.display="none";
+  document.getElementById("doctorCallStatus").textContent="Warning signs mentioned. Call 112 now for emergency help; do not wait for a routine doctor call.";
+  return;
+ }
+ if(fever){
+  document.getElementById("doctorCallPanel").style.display="block";
+  document.getElementById("medicineResult").style.display="block";
+  if(!document.getElementById("approvedMedicineCard").dataset.loaded){
+   document.getElementById("approvedMedicineCard").dataset.loaded="1";
+   renderAutomaticMedicineInfo({topic:"fever"});
+  }
+ }
+}
+function callDoctor(){
+ const input=document.getElementById("doctorPhone");
+ const digits=String(input.value||"").replace(/\\D/g,"");
+ if(digits.length!==10){document.getElementById("doctorCallStatus").textContent="Enter a valid 10-digit Indian mobile number.";return;}
+ const number="+91"+digits;
+ document.getElementById("doctorCallStatus").textContent="Opening your phone dialler for "+number+". Confirm the call on your device.";
+ window.location.href="tel:"+number;
+}
+function callEmergency(){
+ document.getElementById("doctorCallStatus").textContent="Opening emergency call to 112. Confirm the call on your device.";
+ window.location.href="tel:112";
 }
 
 function sendTypedMessage(){
@@ -741,18 +784,18 @@ async function renderAutomaticMedicineInfo(result){
  box.innerHTML='<p class="muted">Assessment complete. Checking clinician-approved information…</p>';
  if(!authorizedMedicine){
   if(result&&result.topic==="fever"){
-   box.innerHTML='<p class="muted">Fever detected. Looking up the general fever-relief medicine reference…</p>';
+   box.innerHTML='<p class="muted">Fever detected. Showing a commonly used fever-relief medicine reference…</p>';
    try{
     const db=await ensureCatalogueLoaded();
     const matches=window.MedicalMithraCatalogue.search(db,"paracetamol",8);
     const generic=matches.filter(x=>x.genericName&&/paracetamol/i.test(x.genericName));
     if(generic.length){
-     box.innerHTML='<div class="record"><span class="pill">FEVER · AUTOMATIC REFERENCE</span><h3>Paracetamol</h3><p><strong>Why it is used:</strong> It can reduce fever and relieve discomfort. It does not treat the underlying cause of the fever.</p><p><strong>Catalogue matches:</strong></p>'+generic.slice(0,5).map(x=>'<p><strong>'+safeText(x.brandName||x.genericName)+'</strong>'+(x.brandName&&x.genericName?'<br>Generic: '+safeText(x.genericName):'')+(x.doseForm?'<br>Form: '+safeText(x.doseForm):'')+(x.route?'<br>Route: '+safeText(x.route):'')+(x.supplier?'<br>Supplier: '+safeText(x.supplier):'')+'</p>').join("")+'<p class="muted">These are catalogue reference entries, not a recommendation for this patient. No dose or schedule is provided.</p></div><div class="notice">Before any use, a clinician/pharmacist must check age, weight, liver problems, allergies, other medicines and whether another cold/fever product already contains paracetamol. Do not give an adult dose to a child. Seek urgent care for breathing difficulty, confusion, unusual drowsiness, stiff neck, rash with severe illness, dehydration or worsening symptoms.</div>';
+     box.innerHTML='<div class="record"><span class="pill">COMMON OTC FEVER-RELIEF REFERENCE</span><h3>Paracetamol</h3><p><strong>Why it is commonly used:</strong> Paracetamol can reduce fever and discomfort. It does not treat the cause of the fever. This is general medicine information, not a personalised prescription.</p><p><strong>Catalogue matches:</strong></p>'+generic.slice(0,5).map(x=>'<p><strong>'+safeText(x.brandName||x.genericName)+'</strong>'+(x.brandName&&x.genericName?'<br>Generic: '+safeText(x.genericName):'')+(x.doseForm?'<br>Form: '+safeText(x.doseForm):'')+(x.route?'<br>Route: '+safeText(x.route):'')+(x.supplier?'<br>Supplier: '+safeText(x.supplier):'')+'</p>').join("")+'<p class="muted">These are catalogue reference entries. No dose or schedule is provided; follow a clinician/pharmacist’s advice and the product label.</p></div><div class="notice">Before taking it, check age, weight, liver disease, allergy and other medicines with a pharmacist/doctor; avoid combining products that both contain paracetamol. Do not guess a dose or give an adult dose to a child. If fever lasts 3 days or more, worsens, or warning signs appear, get medical assessment. For breathing difficulty, confusion, unusual drowsiness, stiff neck, severe dehydration or a seizure, call 112.</div>';
     }else{
-     box.innerHTML='<div class="record"><span class="pill">FEVER · AUTOMATIC REFERENCE</span><h3>Paracetamol</h3><p>Paracetamol is commonly used to reduce fever and discomfort, but the local catalogue did not return a matching record. This is general education only, not a patient-specific recommendation.</p><p class="muted">No dose or tablet brand is being suggested. Ask a qualified clinician or pharmacist to verify suitability.</p></div>';
+     box.innerHTML='<div class="record"><span class="pill">FEVER · AUTOMATIC REFERENCE</span><h3>Paracetamol</h3><p>Paracetamol is a commonly used over-the-counter option for fever relief, but the local catalogue did not return a matching record. This is general education only, not a patient-specific prescription.</p><p class="muted">No dose or tablet brand is being suggested. Ask a qualified clinician or pharmacist to verify suitability.</p></div>';
     }
    }catch(e){
-    box.innerHTML='<div class="record"><h3>Fever medicine information</h3><p>Paracetamol is commonly used to reduce fever and discomfort, but the local catalogue could not be loaded. It does not treat the cause of fever.</p><p class="muted">No dose or brand is suggested. Ask a qualified clinician or pharmacist to check suitability.</p></div>';
+    box.innerHTML='<div class="record"><h3>Fever medicine information</h3><p>Paracetamol is commonly used for fever relief, but the catalogue could not be loaded. It does not treat the cause of fever.</p><p class="muted">No dose or brand is suggested. Ask a qualified clinician or pharmacist to check suitability.</p></div>';
    }
    return;
   }
