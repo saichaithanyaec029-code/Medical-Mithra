@@ -371,7 +371,7 @@ footer{color:#718da5}
  </div>
  <div class="panel" style="margin-top:16px">
   <h3>India Medicine Reference Search</h3>
-  <p class="muted">Search the uploaded Common Drug Codes for India catalogue by brand or generic name.</p>
+  <p class="muted">Search the full Common Drug Codes for India reference by brand or generic name. Up to 100 matching records are shown per search.</p>
   <div class="field"><label>MEDICINE NAME</label><input id="catalogueQuery" placeholder="Example: paracetamol" onkeydown="if(event.key==='Enter')searchCatalogue()"></div>
   <button class="btn" onclick="searchCatalogue()">Search medicine catalogue</button>
   <p class="muted" id="catalogueStatus" aria-live="polite">Medicine catalogue will load when you search.</p>
@@ -415,7 +415,7 @@ footer{color:#718da5}
    <div id="doctorDoctorChatMessages" class="chatbox" style="min-height:100px;max-height:260px"></div>
    <div class="chat-input"><input id="doctorDoctorChatInput" placeholder="Reply to patient..." onkeydown="if(event.key==='Enter')sendDoctorChatMessage('doctor')"><button class="btn" onclick="sendDoctorChatMessage('doctor')">Send</button></div>
   </div>
-  <div class="notice">Live doctor accounts, cloud records and consultations are not connected yet.</div>
+  <div class="notice">This prototype chat uses a one-time invite code. Doctor identity is not verified yet; do not share real patient records or sensitive medical information until secure doctor login, consent and access controls are added.</div>
  </div>
 </section>
 
@@ -804,9 +804,9 @@ async function searchCatalogue(){
  status.textContent="Searching local catalogue…";box.innerHTML="";
  try{
   const db=await ensureCatalogueLoaded();
-  const results=window.MedicalMithraCatalogue.search(db,query,20);
+  const results=window.MedicalMithraCatalogue.search(db,query,100);
   if(!results.length){status.textContent="No matching medicine names found. Try a shorter generic or brand name.";return;}
-  status.textContent="Found "+results.length+" reference record(s).";
+  status.textContent="Showing "+results.length+" matching reference record(s). Search by generic or brand name to explore more.";
   box.innerHTML=results.map(m=>{
    let out='<div class="record" style="margin-top:10px"><strong>'+safeText(m.brandName||m.genericName||"Medicine record")+'</strong>';
    if(m.genericName&&m.brandName)out+='<p><strong>Generic:</strong> '+safeText(m.genericName)+'</p>';
