@@ -249,9 +249,41 @@ footer{color:#718da5}
  .float-med{animation:none!important}
 }
 
+
+/* Small toy ambulance cruising slowly across the screen */
+.toy-ambulance-track{
+  position:fixed;left:0;right:0;top:108px;height:42px;
+  overflow:hidden;pointer-events:none;z-index:20;
+}
+.toy-ambulance{
+  position:absolute;left:-48px;top:2px;display:block;
+  font-size:25px;line-height:1;
+  filter:drop-shadow(0 3px 5px rgba(0,220,190,.35));
+  animation:toyAmbulanceCruise 38s linear infinite;
+  will-change:transform;
+}
+@keyframes toyAmbulanceCruise{
+  0%{transform:translate3d(0,0,0) rotate(-2deg)}
+  12%{transform:translate3d(12vw,-3px,0) rotate(1deg)}
+  25%{transform:translate3d(25vw,1px,0) rotate(-1deg)}
+  50%{transform:translate3d(50vw,-3px,0) rotate(1deg)}
+  75%{transform:translate3d(75vw,1px,0) rotate(-1deg)}
+  100%{transform:translate3d(calc(100vw + 65px),-2px,0) rotate(1deg)}
+}
+@media(max-width:700px){
+  .toy-ambulance-track{top:88px}
+  .toy-ambulance{font-size:22px;animation-duration:30s}
+}
+@media(prefers-reduced-motion:reduce){
+  .toy-ambulance{animation:none;left:12px}
+}
+
 </style>
 </head>
 <body>
+<div class="toy-ambulance-track" aria-hidden="true">
+  <span class="toy-ambulance">🚑</span>
+</div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="logo">✚</div><div><h2>Medical Mithra</h2><small>SMART CARE • BETTER LIFE</small></div></div>
