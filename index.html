@@ -642,7 +642,7 @@ function showSymptomSupport(userText,reply){
  if(wantsDoctor)document.getElementById("doctorCallPanel").style.display="block";
 }
 function callEmergency(){
- document.getElementById("doctorCallStatus").textContent="Opening emergency call to 112. Confirm the call on your device.";
+ doctorChatStatus("patient","Opening emergency call to 112. Confirm on your device.");
  window.location.href="tel:112";
 }
 
