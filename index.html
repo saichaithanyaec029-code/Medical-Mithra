@@ -250,39 +250,60 @@ footer{color:#718da5}
 }
 
 
-/* Small toy ambulance cruising slowly across the screen */
+/* Clearly visible little cartoon ambulance travelling across the page */
 .toy-ambulance-track{
-  position:fixed;left:0;right:0;top:108px;height:42px;
-  overflow:hidden;pointer-events:none;z-index:20;
+  position:fixed;left:0;top:142px;width:100vw;height:58px;
+  overflow:hidden;pointer-events:none;z-index:99999;
 }
 .toy-ambulance{
-  position:absolute;left:-48px;top:2px;display:block;
-  font-size:25px;line-height:1;
-  filter:drop-shadow(0 3px 5px rgba(0,220,190,.35));
-  animation:toyAmbulanceCruise 38s linear infinite;
-  will-change:transform;
+  position:absolute;left:-78px;top:12px;width:68px;height:34px;
+  animation:toyAmbulanceCruise 32s linear infinite;
+  filter:drop-shadow(0 4px 4px rgba(10,35,55,.22));
 }
+.toy-ambulance-box{
+  position:absolute;left:0;top:5px;width:42px;height:24px;
+  background:#fff;border:2px solid #d9e7ee;border-radius:7px 4px 4px 7px;
+  box-shadow:inset 0 -5px #eaf3f8;
+}
+.toy-ambulance-cab{
+  position:absolute;left:41px;top:11px;width:24px;height:18px;
+  background:#fff;border:2px solid #d9e7ee;border-radius:4px 9px 3px 2px;
+}
+.toy-window,.toy-cab-window{
+  position:absolute;top:3px;height:9px;background:#8dd8ed;border:1px solid #5aafca;border-radius:2px;
+}
+.toy-window{left:3px;width:10px}.toy-cab-window{left:4px;width:11px}
+.toy-cross{position:absolute;right:4px;top:0;color:#e83e52;font-size:17px;font-weight:900;line-height:20px}
+.toy-wheel{position:absolute;bottom:-2px;width:11px;height:11px;border-radius:50%;background:#263747;border:2px solid #a9bbc6}
+.toy-wheel-one{left:9px}.toy-wheel-two{right:8px}
+.toy-red-light,.toy-blue-light{position:absolute;top:0;width:8px;height:5px;border-radius:3px 3px 0 0;z-index:2}
+.toy-red-light{left:11px;background:#ff5266;box-shadow:0 0 7px #ff5266}
+.toy-blue-light{left:20px;background:#35b9ff;box-shadow:0 0 7px #35b9ff}
 @keyframes toyAmbulanceCruise{
-  0%{transform:translate3d(0,0,0) rotate(-2deg)}
-  12%{transform:translate3d(12vw,-3px,0) rotate(1deg)}
-  25%{transform:translate3d(25vw,1px,0) rotate(-1deg)}
-  50%{transform:translate3d(50vw,-3px,0) rotate(1deg)}
-  75%{transform:translate3d(75vw,1px,0) rotate(-1deg)}
-  100%{transform:translate3d(calc(100vw + 65px),-2px,0) rotate(1deg)}
+  0%{transform:translateX(0) translateY(0)}
+  20%{transform:translateX(20vw) translateY(-2px)}
+  50%{transform:translateX(50vw) translateY(2px)}
+  80%{transform:translateX(80vw) translateY(-2px)}
+  100%{transform:translateX(calc(100vw + 100px)) translateY(0)}
 }
 @media(max-width:700px){
-  .toy-ambulance-track{top:88px}
-  .toy-ambulance{font-size:22px;animation-duration:30s}
+  .toy-ambulance-track{top:112px;height:48px}
+  .toy-ambulance{transform:scale(.85);transform-origin:left top;animation-duration:27s}
 }
 @media(prefers-reduced-motion:reduce){
-  .toy-ambulance{animation:none;left:12px}
+  .toy-ambulance{animation:none;left:14px}
 }
 
 </style>
 </head>
 <body>
 <div class="toy-ambulance-track" aria-hidden="true">
-  <span class="toy-ambulance">🚑</span>
+  <div class="toy-ambulance">
+    <span class="toy-red-light"></span><span class="toy-blue-light"></span>
+    <span class="toy-ambulance-box"><span class="toy-window"></span><span class="toy-cross">✚</span></span>
+    <span class="toy-ambulance-cab"><span class="toy-cab-window"></span></span>
+    <span class="toy-wheel toy-wheel-one"></span><span class="toy-wheel toy-wheel-two"></span>
+  </div>
 </div>
 <div class="app">
 <aside class="sidebar" id="sidebar">
