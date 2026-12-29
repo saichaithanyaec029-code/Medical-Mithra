@@ -332,13 +332,15 @@ footer{color:#718da5}
   <p class="muted">Opens automatically after symptom assessment. Shows clinician-entered medicine details when available; never guesses a tablet or dose from symptoms alone.</p>
   <div id="approvedMedicineCard"></div>
  </div>
- <div class="panel" id="doctorCallPanel" style="margin-top:16px;display:none">
-  <h3>Talk to a doctor</h3>
-  <p class="muted">Enter your clinic doctor's phone number. Call opens your phone dialler for a normal voice call.</p>
-  <div class="field"><label>DOCTOR PHONE NUMBER</label><input id="doctorPhone" type="tel" inputmode="tel" placeholder="10-digit mobile number"></div>
-  <button class="btn" onclick="callDoctor()">📞 Call doctor</button>
-  <button class="btn dark" onclick="callEmergency()">Emergency · 112</button>
-  <p class="muted" id="doctorCallStatus">Phone calls use your device's normal calling service.</p>
+ <div class="panel" id="doctorCallPanel" style="margin-top:16px">
+  <h3>💬 Chat with a doctor</h3>
+  <p class="muted">Start a private text consultation and share its one-time code with your doctor. No phone number is needed.</p>
+  <button class="btn" onclick="startPatientDoctorChat()">Start doctor chat</button>
+  <p class="muted" id="patientDoctorChatStatus">Not connected yet.</p>
+  <div class="record" id="patientDoctorRoomCode" style="display:none"><strong>Consultation code</strong><div id="patientDoctorRoomCodeValue" style="font-size:22px;letter-spacing:2px;font-weight:800;margin:8px 0"></div><button class="btn" onclick="copyPatientDoctorCode()">Copy code</button><p class="muted">Share this code only with your intended doctor.</p></div>
+  <div id="patientDoctorChatMessages" class="chatbox" style="min-height:100px;max-height:260px"></div>
+  <div class="chat-input"><input id="patientDoctorChatInput" placeholder="Message your doctor..." onkeydown="if(event.key==='Enter')sendDoctorChatMessage('patient')"><button class="btn" onclick="sendDoctorChatMessage('patient')">Send</button></div>
+  <p class="muted">Prototype text chat. Do not use this for emergencies. This is not yet a verified clinical service.</p>
  </div>
 
 </section>
@@ -405,7 +407,13 @@ footer{color:#718da5}
    <p class="muted" id="medicineApprovalStatus">No medicine has been authorized.</p>
   </div>
   <div class="notice">This prototype can summarize symptoms but does not autonomously prescribe. The clinician-entered medicine, instructions and image are demonstration data and are not independently verified.</div>
-  <div class="record"><strong>Patient call setup</strong><p class="muted">Give patients the clinic number to enter in the AI assistant's “Talk to a doctor” panel. This prototype starts a normal phone call; it does not yet provide in-app video calling or cloud call routing.</p></div>
+  <div class="record"><strong>💬 Patient consultation chat</strong><p class="muted">Enter the one-time consultation code created by the patient to join their private text chat.</p>
+   <div class="field"><label>PATIENT CONSULTATION CODE</label><input id="doctorConsultationCode" autocomplete="off" placeholder="Paste patient's code"></div>
+   <button class="btn" onclick="joinDoctorConsultation()">Join patient chat</button>
+   <p class="muted" id="doctorDoctorChatStatus">Not connected yet.</p>
+   <div id="doctorDoctorChatMessages" class="chatbox" style="min-height:100px;max-height:260px"></div>
+   <div class="chat-input"><input id="doctorDoctorChatInput" placeholder="Reply to patient..." onkeydown="if(event.key==='Enter')sendDoctorChatMessage('doctor')"><button class="btn" onclick="sendDoctorChatMessage('doctor')">Send</button></div>
+  </div>
   <div class="notice">Live doctor accounts, cloud records and consultations are not connected yet.</div>
  </div>
 </section>
@@ -439,6 +447,9 @@ let authorizedMedicine=null;
 let pendingMedicineImage="";
 let medicineCatalogueDB=null;
 let catalogueLoadPromise=null;
+let doctorChatSocket=null;
+let doctorChatRoom=null;
+let doctorChatRole=null;
 
 function showPage(name){
  if(voiceActive)stopVoice();
@@ -539,6 +550,73 @@ async function askAI(userText){
   addChatMessage(message,"model");
   setStatus("AI error: "+detail);setAIStatus("AI connection error");
  }finally{busy=false;document.getElementById("sendButton").disabled=false;if(voiceActive&&!recognition)startListening();}
+}
+
+function doctorChatStatus(role,message){
+ const id=role==="doctor"?"doctorDoctorChatStatus":"patientDoctorChatStatus";
+ const el=document.getElementById(id);if(el)el.textContent=message;
+}
+function appendDoctorChatMessage(role,message){
+ const id=role==="doctor"?"doctorDoctorChatMessages":"patientDoctorChatMessages";
+ const box=document.getElementById(id);if(!box)return;
+ const empty=box.querySelector(".empty");if(empty)empty.remove();
+ const row=document.createElement("div");row.className="chat "+(message.role==="doctor"?"model":"user");
+ const who=document.createElement("strong");who.textContent=message.role==="doctor"?"Doctor":"Patient";
+ const body=document.createElement("div");body.textContent=message.text;
+ const time=document.createElement("small");time.className="muted";time.textContent=new Date(message.at||Date.now()).toLocaleTimeString();
+ row.append(who,body,time);box.appendChild(row);box.scrollTop=box.scrollHeight;
+}
+function connectDoctorChat(role,room){
+ if(doctorChatSocket)doctorChatSocket.close();
+ doctorChatRoom=room;doctorChatRole=role;
+ const box=document.getElementById(role==="doctor"?"doctorDoctorChatMessages":"patientDoctorChatMessages");
+ if(box)box.innerHTML="";
+ const wsUrl="wss://medical-mithra-ai.saichaithanyaec029.workers.dev/chat/connect?room="+encodeURIComponent(room)+"&role="+role;
+ const socket=new WebSocket(wsUrl);doctorChatSocket=socket;
+ doctorChatStatus(role,"Connecting…");
+ socket.onopen=()=>doctorChatStatus(role,"Connected. You can now send messages.");
+ socket.onmessage=event=>{
+  let data;try{data=JSON.parse(event.data)}catch(_){return}
+  if(data.type==="history"){(data.messages||[]).forEach(m=>appendDoctorChatMessage(role,m));}
+  if(data.type==="message"&&data.message)appendDoctorChatMessage(role,data.message);
+  if(data.type==="presence")doctorChatStatus(role,data.role+(data.online?" joined the chat.":" disconnected."));
+ };
+ socket.onerror=()=>doctorChatStatus(role,"Connection error. Check internet and consultation code.");
+ socket.onclose=event=>{
+  if(doctorChatSocket===socket)doctorChatSocket=null;
+  if(event.code===1006)doctorChatStatus(role,"Chat connection closed. Try joining again.");
+  else if(event.code===1011)doctorChatStatus(role,"Could not connect. The other participant may already be connected.");
+ };
+}
+async function startPatientDoctorChat(){
+ const status=document.getElementById("patientDoctorChatStatus");
+ status.textContent="Creating consultation room…";
+ try{
+  const response=await fetch(API_URL+"chat/create",{method:"POST",headers:{"Content-Type":"application/json"}});
+  const data=await response.json();
+  if(!response.ok||!data.room)throw new Error(data.error||"Could not create chat room");
+  doctorChatRoom=data.room;
+  document.getElementById("patientDoctorRoomCodeValue").textContent=data.room;
+  document.getElementById("patientDoctorRoomCode").style.display="block";
+  connectDoctorChat("patient",data.room);
+ }catch(error){status.textContent="Could not start chat: "+String(error.message||error);}
+}
+function copyPatientDoctorCode(){
+ const code=document.getElementById("patientDoctorRoomCodeValue").textContent;
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(()=>doctorChatStatus("patient","Consultation code copied."),()=>doctorChatStatus("patient","Please copy the code manually."));}
+ else doctorChatStatus("patient","Please copy the consultation code manually.");
+}
+function joinDoctorConsultation(){
+ const code=document.getElementById("doctorConsultationCode").value.trim().toLowerCase();
+ if(!/^[a-f0-9]{20}$/.test(code)){doctorChatStatus("doctor","Enter the 20-character consultation code shared by the patient.");return;}
+ connectDoctorChat("doctor",code);
+}
+function sendDoctorChatMessage(role){
+ if(!doctorChatSocket||doctorChatRole!==role||doctorChatSocket.readyState!==WebSocket.OPEN){doctorChatStatus(role,"Connect to the consultation first.");return;}
+ const id=role==="doctor"?"doctorDoctorChatInput":"patientDoctorChatInput";
+ const input=document.getElementById(id);const text=input.value.trim();
+ if(!text)return;
+ doctorChatSocket.send(JSON.stringify({type:"message",text}));input.value="";
 }
 
 function showSymptomSupport(userText,reply){
