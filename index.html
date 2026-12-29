@@ -492,20 +492,31 @@ async function askAI(userText){
  if(busy)return;
  userText=String(userText||"").trim();if(!userText)return;
  busy=true;document.getElementById("sendButton").disabled=true;
- setStatus("Medical Mithra is thinking...");setAIStatus("Offline AI");
+ setStatus("Medical Mithra is listening and thinking...");setAIStatus("Connecting to AI");
  messages.push({role:"user",text:userText});addChatMessage(userText,"user");
  try{
-  const result=window.MedicalMithraAI.respond(userText,conversationLanguage==="en-IN"?"en":"te");
-  const reply=String(result.reply||"దయచేసి మీ సమస్యను వివరించండి.");
-  renderAssessment(result);
-  if(result.completed&&!result.urgent){document.getElementById("medicineResult").style.display="block";await renderAutomaticMedicineInfo(result);}
+  const conversation=messages.slice(-20).map(item=>({
+   role:item.role==="model"?"model":"user",
+   text:String(item.text||"").slice(0,3000)
+  }));
+  const response=await fetch("https://medical-mithra-ai.saichaithanyec029.workers.dev/",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({messages:conversation})
+  });
+  let data={};
+  try{data=await response.json();}catch(parseError){throw new Error("AI server returned an unreadable response.");}
+  if(!response.ok)throw new Error(data.error||data.message||("AI server error ("+response.status+")"));
+  const reply=String(data.reply||"").trim();
+  if(!reply)throw new Error("AI server returned an empty reply.");
   messages.push({role:"model",text:reply});lastReply=reply;addChatMessage(reply,"model");
-  setAIStatus("Offline • Prototype");setStatus(voiceActive?"AI replied. Listening again...":"Offline reply received.");
+  setAIStatus("Online AI • Connected");setStatus(voiceActive?"AI replied. Listening again...":"AI reply received.");
   if(voiceActive)await speak(reply);
  }catch(error){
-  console.error("Offline AI error:",error);
-  addChatMessage("క్షమించండి, ఇప్పుడు సమాధానం ఇవ్వలేకపోతున్నాను. మళ్లీ ప్రయత్నించండి.","model");
-  setStatus("Offline AI issue. Please try again.");setAIStatus("Offline AI error");
+  console.error("Medical Mithra online AI error:",error);
+  const message="క్షమించండి, AI సర్వర్‌తో కనెక్షన్ సమస్య వచ్చింది. ఇంటర్నెట్ కనెక్షన్ చూసి మళ్లీ ప్రయత్నించండి. మీ అత్యవసర లక్షణాలు ఉంటే చాట్ కోసం వేచి ఉండకుండా 112కు కాల్ చేయండి లేదా సమీప ఆసుపత్రికి వెళ్లండి.\n\nSorry, I couldn't connect to the AI service. Please check your internet and try again.";
+  addChatMessage(message,"model");
+  setStatus("Online AI connection problem. Please retry.");setAIStatus("AI connection error");
  }finally{busy=false;document.getElementById("sendButton").disabled=false;if(voiceActive&&!recognition)startListening();}
 }
 
